@@ -1,7 +1,6 @@
 """``persona-lab``: the command-line entry point.
 
-``check``, ``score`` and ``calibrate``. The report command is specified in ``docs/persona-lab/PRD.md``
-section 10 and is not built yet.
+``check``, ``score``, ``calibrate`` and ``report`` (``docs/persona-lab/PRD.md`` section 10).
 """
 
 from __future__ import annotations
@@ -26,6 +25,7 @@ from persona_lab.load import (
     load_variants,
 )
 from persona_lab.models import JudgeFile, Persona, Rubric, Variant
+from persona_lab.report import load_results, render
 from persona_lab.scoring import PersonaResult, score_all
 
 app = typer.Typer(
@@ -156,3 +156,19 @@ def calibrate_command(
     typer.echo(STATEMENT)
     for line in lines(_run(personas, variants, rubric, prompt, responses, labels).calibration):
         typer.echo(line)
+
+
+@app.command()
+def report(
+    results: Annotated[Path, typer.Option(help="The results JSON written by `score`.")],
+    out: Annotated[Path, typer.Option(help="Where to write the static HTML report.")],
+) -> None:
+    """Render one static HTML page from a results JSON. No script, no external request."""
+    typer.echo(STATEMENT)
+    try:
+        page = render(load_results(results))
+    except InputError as exc:
+        _fail(exc)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page, encoding="utf-8")
+    typer.echo(f"Wrote {out.as_posix()}.")

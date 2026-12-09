@@ -1,0 +1,10 @@
+# Synthetic persona. Not a real person or customer.
+- **Not deployed.** Never write that persona-lab is live, launched or in production, or that it has customers
+- **Synthetic personas are not real customers.** Results describe invented messages scored against invented
+- Never name PMI. Never use a "26 to 3" figure.
+> **Synthetic personas are not real customers.** Every persona, company, product, message and label in this
+> **Synthetic personas are not real customers.** Results describe invented messages scored against invented
+customers.**
+live, launched, in production, users, PMI and "26 to 3", and allows "customers" only in the
+or users. Never deploy it, host it or create an account for it.
+real customer.
