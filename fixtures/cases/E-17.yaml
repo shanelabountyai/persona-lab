@@ -1,0 +1,9 @@
+id: E-17
+title: ARI grade of a long-word sentence
+cases:
+  - check: reading
+    persona: finance-lead
+    variant:
+      channel: landing
+      text: "Multi-site forecasting integrates with your existing point-of-sale configuration"
+    expect: {c: 70, w: 11, s: 1, n: 15447, grade: 15}

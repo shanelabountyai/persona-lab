@@ -1,0 +1,8 @@
+id: persona-no-objections
+name: Invalid fixture
+role: Exists to fail validation
+goals: [Fail one rule]
+channels: [email]
+reading_level_max: 7
+vocabulary: [stock]
+objections: []

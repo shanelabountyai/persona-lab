@@ -1,0 +1,7 @@
+id: E-23
+title: Objection points are floored
+cases:
+  - check: objections
+    persona: ops-manager
+    variant: {text: "Integrates with your POS"}
+    expect: {points: 7, covered: [integration], total: 2}

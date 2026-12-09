@@ -1,0 +1,20 @@
+# Synthetic persona. Not a real person or customer.
+id: finance-lead
+name: Finance lead, regional bakery group
+role: Signs off software spend for a regional bakery group
+goals:
+  - Lower cost of goods without cutting quality
+channels: [landing, email]
+reading_level_max: 12
+vocabulary:
+  - cost of goods
+  - margin
+  - payback
+  - variance
+objections:
+  - id: roi
+    text: Needs to see the payback before signing
+    keywords: [payback, return, cost]
+  - id: lock-in
+    text: Does not want a long contract
+    keywords: [contract, cancel anytime]

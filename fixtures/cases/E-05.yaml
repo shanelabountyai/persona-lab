@@ -1,0 +1,9 @@
+id: E-05
+title: The email limit is inclusive
+cases:
+  - check: length
+    variant: {text: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+    expect: {points: 10, length: 60}
+  - check: length
+    variant: {text: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+    expect: {points: 0, length: 61}

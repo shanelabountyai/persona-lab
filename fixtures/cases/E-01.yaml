@@ -1,0 +1,6 @@
+id: E-01
+title: Tokens split on punctuation and spaces and are lowercased
+cases:
+  - check: tokens
+    text: "Cut waste, not corners."
+    expect: {tokens: [cut, waste, not, corners]}

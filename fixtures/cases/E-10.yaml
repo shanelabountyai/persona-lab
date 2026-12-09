@@ -1,0 +1,8 @@
+id: E-10
+title: A substantiated claim passes
+cases:
+  - check: claims
+    variant:
+      text: "The fastest stock count in town"
+      substantiation: {fastest: "evidence note (invented)"}
+    expect: {points: 10, unsubstantiated: [], substantiated: [fastest], blocks: false}
