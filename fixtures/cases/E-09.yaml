@@ -1,0 +1,6 @@
+id: E-09
+title: An unsubstantiated claim scores 0 and blocks
+cases:
+  - check: claims
+    variant: {text: "The fastest stock count in town", substantiation: {}}
+    expect: {points: 0, unsubstantiated: [fastest], blocks: true}

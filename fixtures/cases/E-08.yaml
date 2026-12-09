@@ -1,0 +1,6 @@
+id: E-08
+title: guarantee is not guaranteed
+cases:
+  - check: banned
+    variant: {text: "We guarantee fresh counts"}
+    expect: {points: 10, matched: [], blocks: false}

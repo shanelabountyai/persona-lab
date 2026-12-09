@@ -1,0 +1,16 @@
+# Synthetic message variants for an invented product (Tillwise, by the invented Fernhollow Systems).
+set: spring-email
+product: Tillwise
+variants:
+  - id: E1
+    channel: email
+    text: "Your weekend rush, forecast"
+  - id: E2
+    channel: email
+    text: "Start a free trial today"
+  - id: E3
+    channel: email
+    text: "Count less. Bake more."
+  - id: E4
+    channel: email
+    text: "A risk-free start for your café"

@@ -1,0 +1,22 @@
+# Synthetic persona. Not a real person or customer.
+id: ops-manager
+name: Operations manager, six-site bakery chain
+role: Sets stock levels and rollouts across six bakery sites
+goals:
+  - One forecast view across all sites
+  - Fewer stockouts on the weekend
+channels: [email, landing]
+reading_level_max: 11
+vocabulary:
+  - forecast
+  - par levels
+  - sku
+  - integration
+  - multi-site
+objections:
+  - id: integration
+    text: Will it work with the point-of-sale system already in place
+    keywords: [integration, integrates, pos]
+  - id: rollout
+    text: Rolling out to six sites takes staff time
+    keywords: [rollout, sites, training]

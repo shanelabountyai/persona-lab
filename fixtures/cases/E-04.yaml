@@ -1,0 +1,6 @@
+id: E-04
+title: Email length within the limit
+cases:
+  - check: length
+    variant: {text: "Your weekend rush, forecast"}
+    expect: {points: 10, length: 27, limit: 60}

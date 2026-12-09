@@ -1,0 +1,12 @@
+id: persona-unknown-key
+name: Invalid fixture
+role: Exists to fail validation
+goals: [Fail one rule]
+channels: [email]
+reading_level_max: 7
+vocabulary: [stock]
+objections:
+  - id: price
+    text: Price
+    keywords: [price]
+favourite_colour: teal

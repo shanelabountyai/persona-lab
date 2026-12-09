@@ -1,0 +1,11 @@
+id: E-19
+title: Jargon the persona does not use
+cases:
+  - check: jargon_clear
+    persona: cafe-owner
+    variant: {text: "Set par levels for every SKU"}
+    expect: {points: 0, unfamiliar: [par levels, sku]}
+  - check: vocabulary
+    persona: cafe-owner
+    variant: {text: "Set par levels for every SKU"}
+    expect: {points: 0, hits: []}

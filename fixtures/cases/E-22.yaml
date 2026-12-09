@@ -1,0 +1,7 @@
+id: E-22
+title: Two of three objections covered
+cases:
+  - check: objections
+    persona: cafe-owner
+    variant: {text: "Set up in minutes. Your data stays yours."}
+    expect: {points: 10, covered: [time, trust], total: 3}
