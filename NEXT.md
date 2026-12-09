@@ -1,37 +1,23 @@
 # NEXT: persona-lab
 
-## ▶ 2026-12-09: Phase 3 built on `phase-3`, draft pull request → `phase-2` (local session)
+## ▶ 2026-12-09: Phase 4 built on `phase-4`, draft pull request → `phase-3` (local session)
 
 Nothing is deployed. All data is synthetic. Synthetic personas are not real customers.
 
-**Built:**
+**Built:** `docs/DEMO.md` (every command run, output recorded, E4-2), `docs/RELEASE_NOTES.md` (closure table,
+cost review, not-verified list), README status pass, D-018 (exec brief and Ledger left as hand steps), D-019
+(cost review: nothing runs, nothing bills). Two statement lines added to `tests/pl11_allowlist.txt`.
 
-- `html.py` (`num`, `code`, `table`, escaping) and `report.py` (reads the results JSON only; six sections of
-  PRD 10). `persona-lab report --results FILE --out FILE`; a file that is not persona-lab JSON exits 2 and
-  writes nothing.
-- `examples/results.json` and `examples/report.html`, generated from the shipped fixtures; a test regenerates
-  both and fails on any difference.
-- `tests/test_report.py`: drift check, byte-identical reruns, a parser that finds a `data-source` on every
-  number, no script and no external request, WCAG contrast of every colour pair, escaping, and PL-11 (wording
-  scan with an exact-line allowlist in `tests/pl11_allowlist.txt`, stale entries fail).
-- D-016 (reason detail spans carry the reason's sources), D-017 (PL-11 allowlist and scan scope). Taken without
-  Shane at the keyboard; review them.
-- `docs/persona-lab/PHASE-4-PLAN.md`. README status line updated.
+**Gate, local:** ruff check clean, ruff format 37 files formatted, mypy no issues (23 files), pytest 111 passed.
 
-**Gate, local:** `uv sync --locked` (exit 0), `ruff check` (clean), `ruff format --check` (35 files already
-formatted), `mypy` (no issues, 23 source files), `pytest` (111 passed).
-**CI:** green on [#4](https://github.com/shanelabountyai/persona-lab/pull/4) (push and pull request runs).
-**Mutation checks:** changing the example page failed the drift test; removing `data-source` from `num`
-failed the every-number test. Both restored.
+**Not verified:** invented names (E4-4) not checked against real names (needs web search); report not opened in
+a browser; `open out/report.html` step of the demo not run.
 
-**Not verified:** the page was not opened in a browser. Contrast is computed with WCAG float arithmetic inside
-the test (not in any result). Scrolling and narrow-screen layout are unchecked.
+**Open (E4-3 is not met until these exist):**
 
-**You:**
+- You: say go to publish "persona-lab in Brief" (`exec-brief` skill); the URL goes in `docs/RELEASE_NOTES.md`.
+- You: say go to draft the LinkedIn posts into the Ledger (mine the defects found and the hardest bug).
+- You: web-search Fernhollow Systems and Tillwise for real-name clashes (D-012).
+- You: review PRs #1 to #5 and D-016 to D-019. Claude never merges (D-001).
 
-- You: review the four draft pull requests (#1 to #4) and D-016, D-017.
-- You: open `examples/report.html` in a browser and look at it.
-- You: say go for Phase 4 when ready (`PHASE-4-PLAN.md`).
-
-**Next:** Phase 4 on branch `phase-4` from `phase-3`: demo script, exec brief, LinkedIn drafts, cost review,
-release notes.
+**Next:** closure items above, then stop (E4-5). Not safe to call the project closed until they exist.
