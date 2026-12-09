@@ -31,7 +31,9 @@ Nothing is deployed. All data is synthetic. Synthetic personas are not real cust
   `prompt.txt` turned the recorded replies stale and failed E-24, E-28, E-32 and E-34. Both files were then
   restored.
 
-**Open:** CI on the Phase 2 pull request. PRD section 11 says Phase 2 covers "E-24 to E-35", but section 12
+**CI:** green on [#3](https://github.com/shanelabountyai/persona-lab/pull/3) (push and pull request runs, both pass).
+
+**Open:** PRD section 11 says Phase 2 covers "E-24 to E-35", but section 12
 and the Phase 2 plan include E-36. Left as is; E-36 is covered.
 
 **You:**
