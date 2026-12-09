@@ -1,0 +1,22 @@
+# Synthetic calibration labels, written for the demo by the same author as the fake-judge responses.
+# Synthetic labels only: agreement with the judge is not evidence about real reviewers (PRD 9).
+labeller: synthetic (written for the demo; not a real reviewer)
+labels:
+  - persona: cafe-owner
+    variant: E1
+    rating: 4
+  - persona: cafe-owner
+    variant: E3
+    rating: 3
+  - persona: finance-lead
+    variant: L1
+    rating: 4
+  - persona: ops-manager
+    variant: L1
+    rating: 4
+  - persona: ops-manager
+    variant: E1
+    rating: 1
+  - persona: cafe-owner
+    variant: E2
+    rating: 3

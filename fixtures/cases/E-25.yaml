@@ -1,0 +1,11 @@
+id: E-25
+title: No recorded judge reply, so the template fallback applies
+cases:
+  - check: judge
+    persona: cafe-owner
+    variant: {id: E2, text: "Start a free trial today"}
+    expect:
+      rating: 3
+      points: 15
+      origin: template
+      rationale: "No recorded judge response for persona cafe-owner and variant E2; neutral rating 3 of 5 applied."

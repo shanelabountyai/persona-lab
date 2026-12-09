@@ -1,0 +1,18 @@
+id: E-34
+title: Calibration over the six shipped labels, one of them a template pair (synthetic labels only)
+cases:
+  - check: calibrate
+    expect:
+      pairs:                     # [persona, variant, judge, label, origin]
+        - [cafe-owner, E1, 4, 4, fixture]
+        - [cafe-owner, E2, 3, 3, template]
+        - [cafe-owner, E3, 3, 3, fixture]
+        - [finance-lead, L1, 2, 4, fixture]
+        - [ops-manager, E1, 1, 1, fixture]
+        - [ops-manager, L1, 5, 4, fixture]
+      excluded: 1
+      n: 5
+      exact: "3 of 5 (60%)"
+      exact_percent: 60
+      within_one: "4 of 5 (80%)"
+      within_one_percent: 80
