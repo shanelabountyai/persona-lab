@@ -1,0 +1,17 @@
+id: E-26
+title: A recorded reply whose prompt hash differs is stale, so the template fallback applies
+cases:
+  - check: judge
+    persona: cafe-owner
+    variant: {id: E1, text: "Your weekend rush, forecast"}
+    responses:                   # replaces the shipped responses for this case
+      - persona: cafe-owner
+        variant: E1
+        prompt_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+        rating: 4
+        rationale: Recorded against an older prompt.
+    expect:
+      rating: 3
+      points: 15
+      origin: template
+      rationale: "Recorded judge response is stale (prompt changed); neutral rating 3 of 5 applied."

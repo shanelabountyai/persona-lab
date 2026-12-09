@@ -1,0 +1,10 @@
+You are a fake judge for persona-lab. Everything below is synthetic: the persona is invented and is not a
+real customer.
+
+Rate how well this message speaks to this persona, as an integer from 0 (not at all) to 5 (very well), and
+give a one-sentence rationale.
+
+Persona:
+$persona
+Channel: $channel
+Message: $text

@@ -9,11 +9,31 @@ from pathlib import Path
 import pytest
 
 from persona_lab.errors import InputError
-from persona_lab.load import load_persona, load_personas, load_rubric, load_variant_set, load_variants
+from persona_lab.load import (
+    load_judge,
+    load_labels,
+    load_persona,
+    load_personas,
+    load_prompt,
+    load_rubric,
+    load_variant_set,
+    load_variants,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures"
 INVALID = FIXTURES / "invalid"
+PERSONAS = load_personas(FIXTURES / "personas")
+VARIANTS = load_variants(FIXTURES / "variants")
+
+
+def _judge(path: Path) -> object:
+    return load_judge(path, PERSONAS, VARIANTS)
+
+
+def _labels(path: Path) -> object:
+    return load_labels(path, PERSONAS, VARIANTS)
+
 
 CASES: list[tuple[str, Callable[[Path], object], str]] = [
     ("persona-unknown-key.yaml", load_persona, "favourite_colour"),
@@ -31,11 +51,17 @@ CASES: list[tuple[str, Callable[[Path], object], str]] = [
     ("rubric-missing-limit.yaml", load_rubric, "limits.landing"),
     ("rubric-negative-weight.yaml", load_rubric, "weights.length"),
     ("rubric-not-yaml.yaml", load_rubric, "(file)"),
+    ("judge-rating-too-high.yaml", _judge, "responses.0.rating"),
+    ("judge-unknown-persona.yaml", _judge, "responses.0.persona"),
+    ("judge-duplicate-pair.yaml", _judge, "responses"),
+    ("labels-unknown-variant.yaml", _labels, "labels.0.variant"),
+    ("labels-rating-as-string.yaml", _labels, "labels.0.rating"),
+    ("prompt-unknown-placeholder.txt", load_prompt, "(file)"),
 ]
 
 
 def test_every_invalid_fixture_has_a_case() -> None:
-    assert sorted(p.name for p in INVALID.glob("*.yaml")) == sorted(name for name, _, _ in CASES)
+    assert sorted(p.name for p in INVALID.iterdir()) == sorted(name for name, _, _ in CASES)
 
 
 @pytest.mark.parametrize(("name", "loader", "key"), CASES, ids=[c[0] for c in CASES])

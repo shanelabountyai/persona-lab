@@ -1,0 +1,5 @@
+model: fake-judge-v1
+source: Hand-written fixture responses (synthetic)
+responses:
+  - {persona: cafe-owner, variant: E1, prompt_sha256: "e2832a012d44ddb35d3e023839114c8cd712b5d3b346531027bfb8b87b02bb8d", rating: 4, rationale: First.}
+  - {persona: cafe-owner, variant: E1, prompt_sha256: "e2832a012d44ddb35d3e023839114c8cd712b5d3b346531027bfb8b87b02bb8d", rating: 2, rationale: Second.}

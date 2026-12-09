@@ -1,0 +1,6 @@
+id: E-36
+title: Same inputs with persona files and list entries in another order give byte-identical JSON
+# HTML joins this case in Phase 3. The property-test form of PL-03 is in tests/test_determinism.py.
+cases:
+  - check: determinism
+    expect: {identical: true}
