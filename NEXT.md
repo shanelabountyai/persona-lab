@@ -1,29 +1,30 @@
 # NEXT: persona-lab
 
-## ▶ 2026-12-08: PRD and kickoff kit written (local session, nothing committed yet)
+## ▶ 2026-12-08: Phase 0 scaffold on `kickoff`, draft pull request open (local session)
 
 Nothing is deployed. All data is synthetic. Synthetic personas are not real customers.
 
 **Done:**
 
-- Read scorebook and yardstick and listed what to copy.
-- Wrote `docs/persona-lab/PRD.md`: 36 worked examples, PL-01 to PL-11.
-- Shane answered all eleven PRD questions with the recommended default (D-002 to D-012).
-- Wrote the kickoff kit: `CLAUDE.md`, this file, `DECISIONS.md`, `IMPLEMENTATION_PLAN.md`, `README.md`.
+- PRD with 36 worked examples. All eleven questions answered with the recommended default (D-002 to D-012).
+- Kickoff kit: `CLAUDE.md`, `README.md`, `DECISIONS.md`, `IMPLEMENTATION_PLAN.md`.
+- Phase 0 scaffold: sibling pins, `persona-lab version`, 7 tests.
+- One empty root commit pushed to `main` (D-004). Everything else is on `kickoff`.
+- `.gitignore` adds `.env` and `.env*.local` to scorebook's list.
 
-**Gate:** not run. There is no code yet.
+**Gate, local, before push:** `uv sync --locked`, `ruff check` ("All checks passed!"), `ruff format --check`
+("12 files already formatted"), `mypy` ("Success: no issues found in 5 source files") and `pytest`
+("7 passed in 0.69s") all exit 0.
 
-**Open:** the repo has no commits. D-004 lets Claude push one empty root commit to `main`, once.
+**Open:** CI on the draft pull request.
 
 **You:**
 
-- You: review the kickoff kit, then say go for step 3.
+- You: review the draft pull request, then say go for step 4.
 
-**Next:** step 3, Phase 0 scaffold on branch `kickoff`:
+**Next:** step 4.
 
-1. Push the empty root commit to `main` (D-004).
-2. Cut `kickoff` from it.
-3. Commit the docs and the scaffold.
-4. Run the gate.
-5. Push `kickoff` and open the draft pull request "persona-lab: PRD, kickoff kit, Phase 0 scaffold, Phase 1
-   plan" with an "At a glance" block.
+1. Write `docs/persona-lab/PHASE-1-PLAN.md` on `kickoff`. It defines the golden case format.
+2. Cut `phase-1` from `kickoff`.
+3. Build the Phase 1 checks and golden fixtures (E-01 to E-23).
+4. Open the draft pull request "persona-lab Phase 1: pure checks and golden fixtures" → `kickoff`.
