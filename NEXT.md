@@ -15,7 +15,7 @@ a browser; `open out/report.html` step of the demo not run.
 
 **Open (E4-3 is not met until these exist):**
 
-- You: say go to publish "persona-lab in Brief" (`exec-brief` skill); the URL goes in `docs/RELEASE_NOTES.md`.
+- Done 2026-12-11: "persona-lab in Brief" published at https://claude.ai/artifact/VoF2TELLrQ45HLo4iRWgG1 (private). You: read it, then share it from its Share menu.
 - You: say go to draft the LinkedIn posts into the Ledger (mine the defects found and the hardest bug).
 - You: web-search Fernhollow Systems and Tillwise for real-name clashes (D-012).
 - You: review PRs #1 to #5 and D-016 to D-019. Claude never merges (D-001).

@@ -13,7 +13,7 @@ fixture responses, and a static HTML report. See [`DEMO.md`](DEMO.md) for the wa
 | Deliverable | Status | Link |
 |---|---|---|
 | Demo script | Done | [`docs/DEMO.md`](DEMO.md) |
-| Exec brief, "persona-lab in Brief" | **Not published.** Waiting for Shane's go (D-018) | none yet; record the artifact URL here |
+| Exec brief, "persona-lab in Brief" | Published 2026-12-11 (private until Shane shares it) | https://claude.ai/artifact/VoF2TELLrQ45HLo4iRWgG1 |
 | LinkedIn drafts in the Lab Intelligence Ledger | **Not drafted.** Waiting for Shane's go (D-018) | Ledger: https://claude.ai/artifact/Ai5xKScgT2sWtqXRQ1ZA8i |
 | Cost review | Done (D-019) | below |
 
@@ -36,4 +36,4 @@ Restore notes: none, because nothing was slowed or turned off.
 
 - **Invented names (PRD 15, E4-4).** Fernhollow Systems and Tillwise were not checked against real company or
   product names; that needs a web search that was not run. Hand step for Shane.
-- The report page was not opened in a browser or on a narrow screen.
+- The report page was not opened on a phone. In a 1400px headless-Chrome render (taken for the brief's screenshots), the ranking table runs about 60px past the page's 68rem column; it is readable, not fixed.
