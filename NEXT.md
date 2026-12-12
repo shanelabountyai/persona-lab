@@ -20,4 +20,6 @@ a browser; `open out/report.html` step of the demo not run.
 - You: web-search Fernhollow Systems and Tillwise for real-name clashes (D-012).
 - You: review PRs #1 to #5 and D-016 to D-019. Claude never merges (D-001).
 
+**Phase 5 added (D-021):** design brief, mockups and report restyle, plan in `docs/persona-lab/PHASE-5-PLAN.md`. Start on branch `phase-5` from `phase-4` with step 1 (the design brief Doc).
+
 **Next:** closure items above, then stop (E4-5). Not safe to call the project closed until they exist.
