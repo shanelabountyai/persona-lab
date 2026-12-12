@@ -6,11 +6,14 @@ import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Any
 
 import pytest
 from typer.testing import CliRunner
 
 from persona_lab import STATEMENT
+from persona_lab.calibration import CAVEAT
+from persona_lab.canonical import TIE_NOTE
 from persona_lab.cli import app
 from persona_lab.report import CSS, PALETTE, load_results, render
 
@@ -155,6 +158,96 @@ def test_report_rejects_a_missing_file(tmp_path: Path) -> None:
     out = tmp_path / "r.html"
     result = runner.invoke(app, ["report", "--results", str(tmp_path / "none.json"), "--out", str(out)])
     assert result.exit_code == 2 and not out.exists()
+
+
+def _example() -> dict[str, Any]:
+    doc: dict[str, Any] = json.loads((EXAMPLES / "results.json").read_text(encoding="utf-8"))
+    return doc
+
+
+def _report_exit(tmp_path: Path, text: str) -> tuple[int, str, Path]:
+    bad, out = tmp_path / "bad.json", tmp_path / "o" / "r.html"
+    bad.write_text(text, encoding="utf-8")
+    result = runner.invoke(app, ["report", "--results", str(bad), "--out", str(out)])
+    return result.exit_code, result.output, out
+
+
+def test_report_rejects_a_bad_nested_shape_with_exit_2(tmp_path: Path) -> None:
+    """Five-lens item 2: ``{"judge": {}, "personas": [{}]}`` used to exit 1 with ``KeyError: 'model'``."""
+    doc = _example()
+    doc["judge"], doc["personas"] = {}, [{}]
+    code_, output, out = _report_exit(tmp_path, json.dumps(doc))
+    assert code_ == 2, output
+    assert "bad.json: judge.model: Field required" in output
+    assert not out.exists()
+    doc = _example()
+    doc["personas"] = [{}]
+    code_, output, out = _report_exit(tmp_path, json.dumps(doc))
+    assert code_ == 2 and "bad.json: personas.0.id: Field required" in output and not out.exists()
+
+
+@pytest.mark.parametrize("value", ["99.5", "99.0", "1e2"])
+def test_report_rejects_a_float_anywhere_with_exit_2(tmp_path: Path, value: str) -> None:
+    """Integers only: a float total (or any float) is refused, never rendered."""
+    text = (EXAMPLES / "results.json").read_text(encoding="utf-8")
+    first_total = '"total": 75,'
+    assert first_total in text
+    code_, output, out = _report_exit(tmp_path, text.replace(first_total, f'"total": {value},', 1))
+    assert code_ == 2, output
+    assert "is not an integer" in output and not out.exists()
+
+
+def test_report_rejects_a_boolean_or_string_where_an_integer_is_required(tmp_path: Path) -> None:
+    for value in (True, "75"):
+        doc = _example()
+        doc["personas"][0]["pairs"][0]["total"] = value
+        code_, output, out = _report_exit(tmp_path, json.dumps(doc))
+        assert code_ == 2, (value, output)
+        assert "personas.0.pairs.0.total" in output and not out.exists()
+
+
+@pytest.mark.parametrize(
+    "keys", [("statement",), ("tie_note",), ("calibration", "label"), ("calibration", "caveat")]
+)
+@pytest.mark.parametrize("value", ["", "Edited wording."])
+def test_report_refuses_a_file_whose_fixed_wording_differs(
+    tmp_path: Path, keys: tuple[str, ...], value: str
+) -> None:
+    """Five-lens item 2: a blank statement used to render a page with no synthetic statement at all."""
+    doc = _example()
+    target = doc
+    for k in keys[:-1]:
+        target = target[k]
+    target[keys[-1]] = value
+    code_, output, out = _report_exit(tmp_path, json.dumps(doc))
+    assert code_ == 2, output
+    assert f"bad.json: {'.'.join(keys)}: differs from the wording persona-lab writes" in output
+    assert not out.exists()
+
+
+def test_report_takes_the_statement_and_caveat_from_the_package_not_the_file() -> None:
+    doc = _example()
+    doc["statement"], doc["calibration"]["caveat"] = "", ""
+    page = render(doc)
+    assert STATEMENT in page and CAVEAT in page and TIE_NOTE in page
+
+
+def test_report_rejects_inconsistent_results_with_exit_2(tmp_path: Path) -> None:
+    cases: list[tuple[str, Any]] = [
+        ("personas.0.pairs.0.total", lambda d: d["personas"][0]["pairs"][0].update(total=1)),
+        ("personas.0.ranking", lambda d: d["personas"][0]["ranking"][0].update(variant="Z9")),
+        ("personas.0.ranking.0", lambda d: d["personas"][0]["ranking"][0].update(total=1)),
+        ("calibration.exact.percent", lambda d: d["calibration"]["exact"].update(percent=99)),
+        ("calibration.exact.k", lambda d: d["calibration"]["exact"].update(k=99)),
+        ("personas.0.pairs.0.extra", lambda d: d["personas"][0]["pairs"][0].update(extra=1)),
+    ]
+    for key, edit in cases:
+        doc = _example()
+        edit(doc)
+        code_, output, out = _report_exit(tmp_path, json.dumps(doc))
+        assert code_ == 2, (key, output)
+        assert f"bad.json: {key}" in output, (key, output)
+        assert not out.exists()
 
 
 def test_report_escapes_text(tmp_path: Path) -> None:

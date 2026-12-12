@@ -6,7 +6,7 @@ Synthetic personas are not real customers. Synthetic data only. No model call. N
 
 Four commands (`check`, `score`, `calibrate`, `report`), a rubric held as data, a fake judge that replays
 fixture responses, and a static HTML report. See [`DEMO.md`](DEMO.md) for the walk-through and
-[`persona-lab/DECISIONS.md`](persona-lab/DECISIONS.md) (D-001 to D-019) for every call made.
+[`persona-lab/DECISIONS.md`](persona-lab/DECISIONS.md) (D-001 onward) for every call made.
 
 ## Closure deliverables
 
