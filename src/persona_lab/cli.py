@@ -64,22 +64,43 @@ def version() -> None:
 
 @app.command()
 def check(
-    personas: PersonasOpt = PERSONAS, variants: VariantsOpt = VARIANTS, rubric: RubricOpt = RUBRIC
+    personas: PersonasOpt = PERSONAS,
+    variants: VariantsOpt = VARIANTS,
+    rubric: RubricOpt = RUBRIC,
+    prompt: PromptOpt = PROMPT,
+    responses: ResponsesOpt = RESPONSES,
+    labels: LabelsOpt = LABELS,
 ) -> None:
-    """Validate every input file. Exit 0 if all are valid, 2 with the file and key if not."""
+    """Validate every input file. Exit 0 if all are valid, 2 with the file and key if not.
+
+    It loads the same six inputs as ``score`` with the same loaders, so an input that ``score`` refuses is
+    refused here too (PRD 10: "validate all inputs").
+    """
     typer.echo(STATEMENT)
     try:
         loaded_personas = load_personas(personas)
         loaded_variants = load_variants(variants)
         load_rubric(rubric)
+        load_prompt(prompt)
+        judge_file = load_judge(responses, loaded_personas, loaded_variants)
+        label_file = load_labels(labels, loaded_personas, loaded_variants)
     except InputError as exc:
         _fail(exc)
     typer.echo(f"{len(loaded_personas)} personas, {len(loaded_variants)} variants, rubric valid.")
+    typer.echo(
+        f"Judge prompt valid, {len(judge_file.responses)} judge responses, "
+        f"{len(label_file.labels)} synthetic labels."
+    )
 
 
 def _fail(exc: InputError) -> NoReturn:
     typer.echo(f"error: {exc}", err=True)
     raise typer.Exit(2) from None
+
+
+def _not_a_directory(out: Path) -> None:
+    if out.is_dir():
+        _fail(InputError(out.as_posix(), "(file)", "is a directory; --out needs a file path"))
 
 
 @dataclass(frozen=True)
@@ -129,6 +150,7 @@ def score(
 ) -> None:
     """Score every variant against every persona and write canonical JSON."""
     typer.echo(STATEMENT)
+    _not_a_directory(out)
     run = _run(personas, variants, rubric, prompt, responses, labels)
     text = dumps(results_json(run.results, run.calibration, run.judge_file, run.inputs))
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -165,6 +187,7 @@ def report(
 ) -> None:
     """Render one static HTML page from a results JSON. No script, no external request."""
     typer.echo(STATEMENT)
+    _not_a_directory(out)
     try:
         page = render(load_results(results))
     except InputError as exc:
