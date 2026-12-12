@@ -1,5 +1,14 @@
 # NEXT: persona-lab
 
+## ▶ 2026-12-12: Phase 5 step 1 done on `phase-5` (design brief)
+
+"persona-lab Design Brief" (Claude Doc, private): https://claude.ai/artifact/AsSwv83ffHxnV2h2sPjFaD
+Readers, constraints (mapped to tests), type, a 7-pair palette (contrast computed with the test's formula),
+layout of the six PRD 10 sections, phone behaviour and the overflow fix. No code changed; gate not re-run.
+
+- You: review the brief and answer its three open questions (defaults: Status column, 72rem column, light only).
+- Next: step 2, the "persona-lab Screens" Design artifact, after your OK on the brief.
+
 ## ▶ 2026-12-09: Phase 4 built on `phase-4`, draft pull request → `phase-3` (local session)
 
 Nothing is deployed. All data is synthetic. Synthetic personas are not real customers.

@@ -14,6 +14,7 @@ fixture responses, and a static HTML report. See [`DEMO.md`](DEMO.md) for the wa
 |---|---|---|
 | Demo script | Done | [`docs/DEMO.md`](DEMO.md) |
 | Exec brief, "persona-lab in Brief" | Published 2026-12-11 (private until Shane shares it) | https://claude.ai/artifact/VoF2TELLrQ45HLo4iRWgG1 |
+| Design brief, "persona-lab Design Brief" (Phase 5, D-021) | Drafted 2026-12-12, awaiting Shane's review | https://claude.ai/artifact/AsSwv83ffHxnV2h2sPjFaD |
 | LinkedIn drafts in the Lab Intelligence Ledger | **Not drafted.** Waiting for Shane's go (D-018) | Ledger: https://claude.ai/artifact/Ai5xKScgT2sWtqXRQ1ZA8i |
 | Cost review | Done (D-019) | below |
 
