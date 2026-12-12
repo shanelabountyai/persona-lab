@@ -98,6 +98,22 @@ def test_pl04_every_command_runs_with_sockets_disabled(
     monkeypatch.setattr(socket, "socket", refuse)
     monkeypatch.setattr(socket, "create_connection", refuse)
     monkeypatch.chdir(ROOT)
-    for args in (["version"], ["check"], ["calibrate"], ["score", "--out", str(tmp_path / "r.json")]):
+    results, page = tmp_path / "r.json", tmp_path / "r.html"
+    for args in (
+        ["version"],
+        ["check"],
+        ["calibrate"],
+        ["score", "--out", str(results)],
+        ["report", "--results", str(results), "--out", str(page)],
+    ):
         result = runner.invoke(app, args)
         assert result.exit_code == 0, (args, result.output, result.exception)
+    assert page.exists()
+    # Every command in the CLI ran above; a new command must be added to this test.
+    assert sorted(c.name or (c.callback.__name__ if c.callback else "") for c in app.registered_commands) == [
+        "calibrate",
+        "check",
+        "report",
+        "score",
+        "version",
+    ]
