@@ -7,7 +7,7 @@ a static HTML report in which every number names its source.
 
 ## Scope and honesty
 
-> **Status: built (Phase 4 of 4). Demo script written; exec brief and LinkedIn drafts not yet published.** The spec is [`docs/persona-lab/PRD.md`](docs/persona-lab/PRD.md);
+> **Status: built (Phase 4 of 4). Demo script written; exec brief published 2026-12-11, private (D-020); LinkedIn drafts not yet written.** The spec is [`docs/persona-lab/PRD.md`](docs/persona-lab/PRD.md);
 > the build plan is [`docs/persona-lab/IMPLEMENTATION_PLAN.md`](docs/persona-lab/IMPLEMENTATION_PLAN.md);
 > the walk-through is [`docs/DEMO.md`](docs/DEMO.md).
 >
