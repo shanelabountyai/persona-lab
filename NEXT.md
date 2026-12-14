@@ -1,5 +1,18 @@
 # NEXT: persona-lab
 
+## ▶ 2026-12-14: Phase 5 step 2 done on `phase-5` (mockups)
+
+"persona-lab Screens" (Design canvas, private): https://claude.ai/artifact/AaHe4Jxixm6JrarWZUZckY
+Two boards with real numbers from `examples/results.json`: the report at laptop width (1440px: banner, inputs,
+the cafe-owner ranking with the Status column, E4's reasons table with the blocked row marked, calibration, how
+to read) and at phone width (390px: tables scroll inside their own box). The brief's three defaults were taken
+on your "go" (D-022). No code changed; gate not re-run.
+
+Mockup shortcuts (not on the real page): the phone board shows 2 of 9 input rows and 5 of E4's 9 reasons with
+one source each; only one persona is drawn on each board.
+
+- You: look at both boards and say go (or what to change) for step 3, the restyle of `report.py` / `html.py`.
+
 ## ▶ 2026-12-12: Phase 5 step 1 done on `phase-5` (design brief)
 
 "persona-lab Design Brief" (Claude Doc, private): https://claude.ai/artifact/AsSwv83ffHxnV2h2sPjFaD
