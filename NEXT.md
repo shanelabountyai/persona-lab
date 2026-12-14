@@ -11,7 +11,9 @@ escaping and byte-identical output are as before.
 
 **Gate, local:** ruff check clean, ruff format 38 files formatted, mypy no issues (23 files), pytest 111 passed.
 
-**Not verified:** CI on the new pull request (check it once it runs); browsers other than Chromium (the blocking
+**CI:** both checks passed on draft PR #9 (https://github.com/shanelabountyai/persona-lab/pull/9).
+
+**Not verified:** browsers other than Chromium (the blocking
 row's tint uses CSS `:has()`; without it the row is untinted, but the detail still says "the variant is blocked").
 
 - Next: step 4. Re-take `ranking.png` and `blocked.png` from the restyled page and republish "persona-lab in
