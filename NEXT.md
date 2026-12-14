@@ -1,5 +1,24 @@
 # NEXT: persona-lab
 
+## ▶ 2026-12-14: Phase 5 step 3 done on `phase-5` (report restyle)
+
+`report.py` and `html.py` now follow the mockups: a full-width banner over a 72rem column, one card per persona,
+a Status column with `tied` / `blocked` badges, the reason row that blocks tinted, numbers right-aligned, and the
+brief's 8 colour pairs (all in `PALETTE`, all at least 4.5:1). Every table scrolls inside its own box, so the page
+is exactly as wide as the window: measured with Playwright at 390, 1400 and 1440 (scrollWidth 390, 1400, 1440).
+`examples/report.html` was regenerated, and the drift test passes on it. Only the styling changed: `data-source`,
+escaping and byte-identical output are as before.
+
+**Gate, local:** ruff check clean, ruff format 38 files formatted, mypy no issues (23 files), pytest 111 passed.
+
+**Not verified:** CI on the new pull request (check it once it runs); browsers other than Chromium (the blocking
+row's tint uses CSS `:has()`; without it the row is untinted, but the detail still says "the variant is blocked").
+
+- Next: step 4. Re-take `ranking.png` and `blocked.png` from the restyled page and republish "persona-lab in
+  Brief" at the same URL (https://claude.ai/artifact/VoF2TELLrQ45HLo4iRWgG1), then put the URLs in
+  `docs/RELEASE_NOTES.md`.
+- You: look at the draft pull request for `phase-5`. Claude never merges (D-001).
+
 ## ▶ 2026-12-14: Phase 5 step 2 done on `phase-5` (mockups)
 
 "persona-lab Screens" (Design canvas, private): https://claude.ai/artifact/AaHe4Jxixm6JrarWZUZckY
