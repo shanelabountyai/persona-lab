@@ -1,5 +1,19 @@
 # NEXT: persona-lab
 
+## ▶ 2026-12-14: Phase 5 step 4 done on `phase-5` (brief refresh). Phase 5 complete.
+
+"persona-lab in Brief" republished at the same URL (https://claude.ai/artifact/VoF2TELLrQ45HLo4iRWgG1, version 3)
+with `ranking.png` and `blocked.png` re-taken from the restyled `examples/report.html` (Playwright, Chromium,
+1440px, 2x). The ranking shot hides the Inputs section so the banner sits over the ranking, as the old shot did;
+the page itself is unchanged. Image sizes and alt text updated; no brief text changed. All three Phase 5
+artifact URLs are in `docs/RELEASE_NOTES.md`.
+
+**Gate, local:** ruff check clean, ruff format 38 files formatted, mypy no issues (23 files), pytest 111 passed. Only docs changed.
+
+- You: review draft PR #9 (`phase-5`). Claude never merges (D-001).
+- Still open from closure (E4-3): say go for the LinkedIn drafts into the Ledger; web-search Fernhollow Systems and
+  Tillwise for real-name clashes (D-012); share the brief from its Share menu when ready.
+
 ## ▶ 2026-12-14: Phase 5 step 3 done on `phase-5` (report restyle)
 
 `report.py` and `html.py` now follow the mockups: a full-width banner over a 72rem column, one card per persona,
