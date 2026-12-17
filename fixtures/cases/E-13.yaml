@@ -1,0 +1,6 @@
+id: E-13
+title: A required disclaimer is present
+cases:
+  - check: disclaimer
+    variant: {text: "Start a free trial today", disclaimer: "No card needed. Cancel anytime."}
+    expect: {points: 5, required: [trial], missing: []}

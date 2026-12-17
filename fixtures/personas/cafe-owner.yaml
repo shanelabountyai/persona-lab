@@ -1,0 +1,24 @@
+# Synthetic persona. Not a real person or customer.
+id: cafe-owner
+name: Owner-operator, single café
+role: Owns and runs one café; does the ordering on Sunday nights
+goals:
+  - Stop throwing away unsold bakes
+channels: [email, ad]
+reading_level_max: 7
+vocabulary:
+  - waste
+  - stock
+  - suppliers
+  - weekend rush
+  - margin
+objections:
+  - id: price
+    text: Worried it costs more than it saves
+    keywords: [price, cost, per month, free trial]
+  - id: time
+    text: No time to set up another tool
+    keywords: [minutes, set up, quick]
+  - id: trust
+    text: Does not want to hand over sales data
+    keywords: [your data, own]

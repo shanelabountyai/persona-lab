@@ -1,0 +1,6 @@
+id: E-07
+title: A banned term scores 0 and blocks
+cases:
+  - check: banned
+    variant: {text: "A risk-free start for your café"}
+    expect: {points: 0, matched: [risk-free], blocks: true}

@@ -1,0 +1,6 @@
+id: E-14
+title: No trigger, no disclaimer required
+cases:
+  - check: disclaimer
+    variant: {text: "Count less. Bake more.", disclaimer: null}
+    expect: {points: 5, required: [], missing: []}

@@ -1,0 +1,7 @@
+id: E-16
+title: ARI grade of two short sentences bottoms out at 0
+cases:
+  - check: reading
+    persona: cafe-owner
+    variant: {text: "Count less. Bake more."}
+    expect: {c: 17, w: 4, s: 2, n: -330, grade: 0}

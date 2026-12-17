@@ -1,0 +1,11 @@
+id: E-20
+title: The same jargon is in another persona's vocabulary
+cases:
+  - check: jargon_clear
+    persona: ops-manager
+    variant: {text: "Set par levels for every SKU"}
+    expect: {points: 5, unfamiliar: []}
+  - check: vocabulary
+    persona: ops-manager
+    variant: {text: "Set par levels for every SKU"}
+    expect: {points: 5, hits: [par levels, sku]}

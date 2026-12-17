@@ -1,0 +1,24 @@
+# Illustrative rubric. Limits and weights were made up for the examples; none is a platform's real limit
+# or a recommendation.
+limits:
+  email: 60
+  ad: 125
+  landing: 70
+banned_terms: [guaranteed, risk-free, miracle]
+claim_terms: [fastest, proven, number one, cut waste]
+disclaimers:
+  - id: trial
+    triggers: [free trial]
+    text: "No card needed. Cancel anytime."
+jargon: [ai-powered, synergy, par levels, sku, omnichannel]
+weights:
+  reading: 15
+  reading_step: 5
+  length: -1
+  banned: 10
+  claims: 10
+  disclaimer: 5
+  jargon_clear: 5
+  vocabulary: 5
+  objections: 15
+  judge_per_point: 5

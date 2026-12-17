@@ -1,0 +1,6 @@
+id: E-02
+title: A curly apostrophe is normalised; a hyphen splits tokens
+cases:
+  - check: tokens
+    text: "Tillwise’s risk-free trial"
+    expect: {tokens: ["tillwise's", risk, free, trial]}

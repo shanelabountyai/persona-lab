@@ -1,0 +1,6 @@
+id: E-11
+title: A multi-word claim term
+cases:
+  - check: claims
+    variant: {text: "Cut waste, not corners.", substantiation: {}}
+    expect: {points: 0, unsubstantiated: [cut waste], blocks: true}

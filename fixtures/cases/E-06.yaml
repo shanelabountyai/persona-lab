@@ -1,0 +1,6 @@
+id: E-06
+title: Length ignores leading and trailing whitespace
+cases:
+  - check: length
+    variant: {text: "  Hello  "}
+    expect: {points: 10, length: 5}

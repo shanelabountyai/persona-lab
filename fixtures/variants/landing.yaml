@@ -1,0 +1,7 @@
+# Synthetic message variants for an invented product (Tillwise, by the invented Fernhollow Systems).
+set: landing
+product: Tillwise
+variants:
+  - id: L1
+    channel: landing
+    text: "Multi-site forecasting integrates with your existing point-of-sale configuration"

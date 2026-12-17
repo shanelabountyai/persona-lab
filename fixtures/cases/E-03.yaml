@@ -1,0 +1,7 @@
+id: E-03
+title: Terms match whole tokens only
+cases:
+  - check: match
+    term: stock
+    text: "Stocktake in minutes"
+    expect: {match: false}

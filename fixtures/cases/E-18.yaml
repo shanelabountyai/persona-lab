@@ -1,0 +1,17 @@
+id: E-18
+title: Reading points against each persona's maximum
+cases:
+  - check: reading
+    persona: cafe-owner
+    variant: {text: "Your weekend rush, forecast"}
+    expect: {points: 10, grade: 8}
+  - check: reading
+    persona: finance-lead
+    variant:
+      channel: landing
+      text: "Multi-site forecasting integrates with your existing point-of-sale configuration"
+    expect: {points: 0, grade: 15}
+  - check: reading
+    persona: cafe-owner
+    variant: {text: "Count less. Bake more."}
+    expect: {points: 15, grade: 0}

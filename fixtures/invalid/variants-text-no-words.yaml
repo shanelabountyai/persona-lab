@@ -1,0 +1,6 @@
+set: invalid
+product: Tillwise
+variants:
+  - id: X1
+    channel: email
+    text: "!!!"

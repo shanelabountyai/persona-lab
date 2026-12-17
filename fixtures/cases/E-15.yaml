@@ -1,0 +1,7 @@
+id: E-15
+title: ARI grade of a one-sentence headline
+cases:
+  - check: reading
+    persona: cafe-owner
+    variant: {text: "Your weekend rush, forecast"}
+    expect: {c: 23, w: 4, s: 1, n: 3061, grade: 8}

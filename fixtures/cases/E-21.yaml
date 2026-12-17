@@ -1,0 +1,11 @@
+id: E-21
+title: Unfamiliar jargon and a vocabulary hit together
+cases:
+  - check: jargon_clear
+    persona: cafe-owner
+    variant: {text: "AI-powered synergy for your stock"}
+    expect: {points: 0, unfamiliar: [ai-powered, synergy]}
+  - check: vocabulary
+    persona: cafe-owner
+    variant: {text: "AI-powered synergy for your stock"}
+    expect: {points: 5, hits: [stock]}
