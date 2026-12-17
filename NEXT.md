@@ -1,5 +1,35 @@
 # NEXT: persona-lab
 
+## ▶ 2026-12-12: five-lens must-fixes on `fix/five-lens-must-fixes`, draft pull request → `phase-4` (unattended cloud run)
+
+Nothing is deployed. All data is synthetic. Synthetic personas are not real customers.
+
+**Base:** `phase-4` at 10163f7 (the stored prompt said 2ea44e3; D-021 and the Phase 5 plan had landed since). D-024.
+
+**Fixed (4 of 4 must-fixes from `docs/reviews/five-lens-2026-12-11.md`):**
+
+1. Brief: the three claims corrected in the published brief, same URL, version 2 (D-025). Also from item 6: the
+   finance-lead table notes 4 of 5 judge ratings are the neutral default; "Nineteen numbered decisions" removed.
+2. `report` validates the results JSON strictly and renders the statement, tie note and caveat from constants (D-022).
+3. `check` validates the judge prompt, responses and labels like `score` (D-023); DEMO.md updated.
+4. PL-04 sockets-disabled test now runs `report` too, and fails if a command is added without it.
+
+**SHOULD-FIXes done:** item 9 (doc status lines) and item 10 (`--out <dir>`, `*.yml`, unhashable key exit 2). Left:
+5, 6 (rest), 7, 8, 11, 12 and NICE 13 to 16 (D-026).
+
+**Gate, cloud session:** `uv sync --locked` OK; ruff check "All checks passed!"; ruff format "38 files already
+formatted"; mypy "Success: no issues found in 23 source files"; pytest "135 passed" (111 before). With the old
+`src/`, 22 of the new tests fail (checked by stashing the source changes).
+
+**Not verified:** the corrected brief was not viewed in a browser; the brief's figure "111 automated checks"
+describes `phase-4` and becomes 135 if this PR merges; DEMO.md commands other than `check` were not re-run.
+
+**Open:**
+
+- You: review the draft PR into `phase-4` and the brief's version 2; the holds on #3 and #4 stay until you do.
+- You: decide review items 1, 7 and 8 under "Decisions for Shane" (merge policy vs D-001, judge scale, E4-3).
+- Earlier hand steps below (share the brief, LinkedIn go, real-name check) still stand.
+
 ## ▶ 2026-12-09: Phase 4 built on `phase-4`, draft pull request → `phase-3` (local session)
 
 Nothing is deployed. All data is synthetic. Synthetic personas are not real customers.

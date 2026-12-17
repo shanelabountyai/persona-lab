@@ -9,8 +9,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, NoReturn
 
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from persona_lab import STATEMENT
+from persona_lab.calibration import CAVEAT, SYNTHETIC
+from persona_lab.canonical import TIE_NOTE
 from persona_lab.errors import InputError
 from persona_lab.html import code, esc, num, table
 
@@ -38,15 +43,159 @@ CSS = (
 
 REQUIRED = ("statement", "tool", "inputs", "judge", "tie_note", "personas", "calibration")
 
+# The results JSON as ``score`` writes it (``canonical.results_json``). Strict: integers must be JSON integers
+# (no 99.5, no 99.0, no true), strings must be strings, and no key may be missing or extra.
+Count = Field(ge=0)
+Text = Field(min_length=1)
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+
+
+class _Judge(_Strict):
+    model: str = Text
+    source: str = Text
+    file: str = Text
+
+
+class _Reason(_Strict):
+    check: str = Text
+    points: int = Count
+    max_points: int = Count
+    detail: str
+    sources: list[str] = Field(min_length=1)
+    data: dict[str, bool | int | str | list[str] | list[int]]
+
+
+class _Pair(_Strict):
+    variant: str = Text
+    total: int = Count
+    blocked: bool
+    judge_origin: Literal["fixture", "template"]
+    reasons: list[_Reason] = Field(min_length=1)
+
+
+class _Ranked(_Strict):
+    variant: str = Text
+    rank: int = Field(ge=1)
+    total: int = Count
+    tied: bool
+    blocked: bool
+
+
+class _Persona(_Strict):
+    id: str = Text
+    name: str = Text
+    role: str = Text
+    goals: list[str]
+    channels: list[str] = Field(min_length=1)
+    source: str = Text
+    ranking: list[_Ranked]
+    pairs: list[_Pair]
+    not_scored: list[str]
+
+
+class _Agreement(_Strict):
+    k: int = Count
+    n: int = Count
+    percent: int | None = Count
+    text: str
+
+
+class _CalibrationPair(_Strict):
+    persona: str = Text
+    variant: str = Text
+    label: int = Count
+    judge: int = Count
+    origin: Literal["fixture", "template"]
+
+
+class _Calibration(_Strict):
+    label: str
+    caveat: str
+    labeller: str = Text
+    pairs: list[_CalibrationPair]
+    excluded_template: int = Count
+    n: int = Count
+    exact: _Agreement
+    within_one: _Agreement
+
+
+class _Results(_Strict):
+    statement: str
+    tool: str
+    inputs: dict[str, str]
+    judge: _Judge
+    tie_note: str
+    personas: list[_Persona]
+    calibration: _Calibration
+
+
+# The fixed wording ``score`` writes. The report renders these constants, never the file's copy, and a file
+# whose copy differs is refused: a results file with a blank or edited statement is not persona-lab output.
+FIXED = {
+    ("statement",): STATEMENT,
+    ("tie_note",): TIE_NOTE,
+    ("calibration", "label"): SYNTHETIC,
+    ("calibration", "caveat"): CAVEAT,
+}
+
+
+def _no_float(text: str) -> NoReturn:
+    raise ValueError(f"float {text}")
+
+
+def _refuse(name: str, key: str, message: str) -> NoReturn:
+    raise InputError(name, key, message)
+
+
+def _consistent(name: str, r: _Results) -> None:
+    """Cross-field checks ``render`` relies on, so a hand-edited file exits 2 instead of crashing."""
+    for i, p in enumerate(r.personas):
+        where = f"personas.{i}"
+        pairs = {pair.variant: pair for pair in p.pairs}
+        if len(pairs) != len(p.pairs):
+            _refuse(name, f"{where}.pairs", "duplicate variant")
+        for j, pair in enumerate(p.pairs):
+            if pair.total != sum(x.points for x in pair.reasons):
+                _refuse(name, f"{where}.pairs.{j}.total", "does not equal the sum of its reasons' points")
+            for m, reason in enumerate(pair.reasons):
+                if reason.points > reason.max_points:
+                    _refuse(name, f"{where}.pairs.{j}.reasons.{m}.points", "greater than max_points")
+        ranked = [entry.variant for entry in p.ranking]
+        if sorted(ranked) != sorted(pairs):
+            _refuse(name, f"{where}.ranking", "must list each scored variant exactly once")
+        for j, x in enumerate(p.ranking):
+            pair = pairs[x.variant]
+            if (x.total, x.blocked) != (pair.total, pair.blocked):
+                _refuse(name, f"{where}.ranking.{j}", "total or blocked differs from its pair")
+    for key in ("exact", "within_one"):
+        a: _Agreement = getattr(r.calibration, key)
+        if a.k > a.n:
+            _refuse(name, f"calibration.{key}.k", "greater than n")
+        if (a.n == 0) != (a.percent is None) or (a.n > 0 and a.percent != 100 * a.k // a.n):
+            _refuse(name, f"calibration.{key}.percent", "must be floor(100 * k / n), or null when n is 0")
+
 
 def load_results(path: Path) -> dict[str, Any]:
-    """Read a results file. Anything that is not persona-lab JSON is an input error (exit 2)."""
+    """Read and validate a results file. Anything that is not persona-lab JSON is an input error (exit 2).
+
+    The nested shape is checked against the schema above, floats are refused anywhere in the file
+    (integers only), and the statement, tie note and calibration caveat must be the package's own wording.
+    """
     name = path.as_posix()
     try:
-        doc = json.loads(path.read_text(encoding="utf-8"))
-    except OSError as exc:
-        raise InputError(name, "(file)", f"cannot read: {exc.strerror}") from None
-    except ValueError:
+        raw = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise InputError(name, "(file)", f"cannot read: {exc}") from None
+    try:
+        doc = json.loads(raw, parse_float=_no_float)
+    except ValueError as exc:
+        if str(exc).startswith("float "):
+            raise InputError(
+                name, "(file)", f"{exc} is not an integer; persona-lab results hold integers only"
+            ) from None
         raise InputError(
             name, "(file)", "not valid JSON; expected the output of `persona-lab score`"
         ) from None
@@ -57,6 +206,19 @@ def load_results(path: Path) -> dict[str, Any]:
             raise InputError(name, key, "missing; this is not persona-lab results JSON")
     if not str(doc["tool"]).startswith("persona-lab "):
         raise InputError(name, "tool", "not written by persona-lab")
+    try:
+        results = _Results.model_validate(doc)
+    except ValidationError as exc:
+        first = exc.errors()[0]
+        key = ".".join(str(part) for part in first["loc"]) or "(root)"
+        raise InputError(name, key, first["msg"]) from None
+    for keys, expected in FIXED.items():
+        value: Any = doc
+        for k in keys:
+            value = value[k]
+        if value != expected:
+            raise InputError(name, ".".join(keys), "differs from the wording persona-lab writes")
+    _consistent(name, results)
     return doc
 
 
@@ -140,7 +302,7 @@ def _calibration_section(c: dict[str, Any]) -> str:
         ]
         for x in c["pairs"]
     ]
-    out = [f"<h2>Calibration ({esc(c['label'])})</h2>", f"<p><strong>{esc(c['caveat'])}</strong></p>",
+    out = [f"<h2>Calibration ({esc(SYNTHETIC)})</h2>", f"<p><strong>{esc(CAVEAT)}</strong></p>",
            f"<p>Labeller: {esc(c['labeller'])}.</p>"]  # fmt: skip
     if rows:
         out.append(
@@ -178,14 +340,14 @@ def render(doc: dict[str, Any]) -> str:
     inputs = [[code(path), code(digest)] for path, digest in doc["inputs"].items()]
     judge = doc["judge"]
     body = [
-        f'<div class="banner" role="note">{esc(doc["statement"])}</div>',
+        f'<div class="banner" role="note">{esc(STATEMENT)}</div>',
         "<h1>persona-lab report</h1>",
         f"<p>{code(doc['tool'])}. Judge: {code(judge['model'])} ({esc(judge['source'])}), "
         f"file {code(judge['file'])}.</p>",
         "<h2>Inputs</h2>",
         table(["File", "SHA-256 of its bytes"], inputs, "Input files and their hashes"),
         "<h2>Personas</h2>",
-        f'<p class="muted">{esc(doc["tie_note"])}</p>',
+        f'<p class="muted">{esc(TIE_NOTE)}</p>',
         *(_persona_section(p) for p in doc["personas"]),
         _calibration_section(doc["calibration"]),
         "<h2>How to read this page, and what it does not show</h2>",
