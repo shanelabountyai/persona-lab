@@ -6,7 +6,7 @@ Synthetic personas are not real customers. Synthetic data only. No model call. N
 
 Four commands (`check`, `score`, `calibrate`, `report`), a rubric held as data, a fake judge that replays
 fixture responses, and a static HTML report. See [`DEMO.md`](DEMO.md) for the walk-through and
-[`persona-lab/DECISIONS.md`](persona-lab/DECISIONS.md) (D-001 to D-019) for every call made.
+[`persona-lab/DECISIONS.md`](persona-lab/DECISIONS.md) (D-001 onward) for every call made.
 
 ## Closure deliverables
 
@@ -14,8 +14,8 @@ fixture responses, and a static HTML report. See [`DEMO.md`](DEMO.md) for the wa
 |---|---|---|
 | Demo script | Done | [`docs/DEMO.md`](DEMO.md) |
 | Exec brief, "persona-lab in Brief" | Published 2026-12-11; screenshots re-taken from the restyled report and republished 2026-12-14 (Phase 5 step 4). Private until Shane shares it | https://claude.ai/artifact/VoF2TELLrQ45HLo4iRWgG1 |
-| Design brief, "persona-lab Design Brief" (Phase 5, D-021) | Drafted 2026-12-12; defaults taken (D-022) | https://claude.ai/artifact/AsSwv83ffHxnV2h2sPjFaD |
-| Mockups, "persona-lab Screens" (Phase 5, D-022) | Done 2026-12-14 | https://claude.ai/artifact/AaHe4Jxixm6JrarWZUZckY |
+| Design brief, "persona-lab Design Brief" (Phase 5, D-021) | Drafted 2026-12-12; defaults taken (D-032) | https://claude.ai/artifact/AsSwv83ffHxnV2h2sPjFaD |
+| Mockups, "persona-lab Screens" (Phase 5, D-032) | Done 2026-12-14 | https://claude.ai/artifact/AaHe4Jxixm6JrarWZUZckY |
 | LinkedIn drafts in the Lab Intelligence Ledger | **Not drafted.** Waiting for Shane's go (D-018) | Ledger: https://claude.ai/artifact/Ai5xKScgT2sWtqXRQ1ZA8i |
 | Cost review | Done (D-019) | below |
 

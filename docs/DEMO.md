@@ -26,10 +26,11 @@ Output of `check` (the first line is the standing statement, printed by every co
 ```
 Synthetic personas are not real customers. Results are not a substitute for testing with real people. Synthetic data only. No model call. Not deployed.
 3 personas, 5 variants, rubric valid.
+Judge prompt valid, 5 judge responses, 6 synthetic labels.
 ```
 
-Exit code 0. **Say:** "Three invented buyers, five invented messages, one rubric file. Nothing is scored until
-all of it validates." Then break something on purpose:
+Exit code 0. **Say:** "Three invented buyers, five invented messages, one rubric file, the judge prompt, the
+recorded judge replies and the synthetic labels. Nothing is scored until all of it validates." Then break something on purpose:
 
 ```bash
 mkdir -p out/bad && cp fixtures/invalid/persona-bad-channel.yaml out/bad/
@@ -94,8 +95,9 @@ uv run persona-lab report --results out/results.json --out out/report.html
 open out/report.html
 ```
 
-**Say:** "One static page. No script, no external request, works from an email attachment." Hover or inspect
-any number: it carries a `data-source` naming the reasons it came from. The shipped copy is
+**Say:** "One static page. No script, no external request, works from an email attachment." Inspect any number
+with the browser's developer tools: it carries a `data-source` naming the reasons it came from. There is no
+hover tooltip. The shipped copy is
 [`examples/report.html`](../examples/report.html), and a test fails if it drifts from what the code writes.
 
 Refuse a wrong file:
@@ -129,9 +131,10 @@ Exit code 2, and `out/x.html` is not written.
 |---|---|---|
 | `uv: command not found` | uv not installed | `brew install uv` |
 | `error: ...: Field required` or `Input should be ...` | An input file is invalid | The message names the file and key; fix it, or restore from git |
-| `check` passes but `score` says a persona or variant is not loaded | A judge response or label names an id that does not exist (D-015) | Fix the typo in `fixtures/judge/responses.yaml` or `labels.yaml` |
+| `check` or `score` says a persona or variant is not loaded | A judge response or label names an id that does not exist (D-015). `check` validates the same six inputs as `score` (D-023), so the two always agree | Fix the typo in `fixtures/judge/responses.yaml` or `labels.yaml` |
 | A rating shows as a template reply | The response's `prompt_sha256` is stale because a persona or `prompt.txt` changed (D-014) | `uv run python scripts/prompt_hashes.py`, then paste the new hashes |
 | `report` says "this is not persona-lab results JSON" | `--results` points at a file `score` did not write | Run `score` first |
+| `report` exits 2 naming a key, "is not an integer" or "differs from the wording persona-lab writes" | The results JSON was edited by hand or does not match the shape `score` writes (D-022) | Run `score` again rather than editing the JSON |
 | `out/` missing | Not created | `mkdir -p out` |
 
 ## Run record (E4-2)
@@ -140,3 +143,7 @@ Run 2026-12-09 on `phase-4`, macOS, Python 3.12. `version`, `check`, `check` on 
 `calibrate` and `report` ran as written above and produced the output shown. The two refusal cases exited 2.
 The `score` and `report` output was byte-identical to `examples/results.json` and `examples/report.html`.
 `open` and the browser view were not run in this session.
+
+Updated 2026-12-12 (cloud session, branch `fix/five-lens-must-fixes`): `check` now prints a second line for
+the judge prompt, judge responses and labels (D-023). Its output above was re-run in that session; the rest
+of this record is from 2026-12-09.

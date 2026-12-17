@@ -29,6 +29,12 @@ def _mapping(loader: _StrictLoader, node: yaml.MappingNode, deep: bool = False) 
     seen: set[Any] = set()
     for key_node, _ in node.value:
         key = loader.construct_object(key_node, deep=deep)
+        try:
+            hash(key)
+        except TypeError:
+            raise yaml.constructor.ConstructorError(
+                None, None, "a mapping key must be a plain value, not a list or mapping", key_node.start_mark
+            ) from None
         if key in seen:
             raise _DuplicateKey(str(key), key_node.start_mark.line + 1)
         seen.add(key)
@@ -83,6 +89,9 @@ def load_persona(path: Path) -> Persona:
 
 def _yaml_files(directory: Path, what: str) -> list[Path]:
     files = sorted(directory.glob("*.yaml"))
+    stray = sorted(p.name for p in directory.glob("*.yml"))
+    if stray:
+        raise InputError(directory.as_posix(), stray[0], "rename to .yaml; only *.yaml files are read")
     if not files:
         raise InputError(directory.as_posix(), "(directory)", f"no {what} files (*.yaml)")
     return files

@@ -41,7 +41,7 @@ row's tint uses CSS `:has()`; without it the row is untinted, but the detail sti
 Two boards with real numbers from `examples/results.json`: the report at laptop width (1440px: banner, inputs,
 the cafe-owner ranking with the Status column, E4's reasons table with the blocked row marked, calibration, how
 to read) and at phone width (390px: tables scroll inside their own box). The brief's three defaults were taken
-on your "go" (D-022). No code changed; gate not re-run.
+on your "go" (D-032). No code changed; gate not re-run.
 
 Mockup shortcuts (not on the real page): the phone board shows 2 of 9 input rows and 5 of E4's 9 reasons with
 one source each; only one persona is drawn on each board.
@@ -56,6 +56,78 @@ layout of the six PRD 10 sections, phone behaviour and the overflow fix. No code
 
 - You: review the brief and answer its three open questions (defaults: Status column, 72rem column, light only).
 - Next: step 2, the "persona-lab Screens" Design artifact, after your OK on the brief.
+
+## ▶ 2026-12-14: five-lens SHOULD-FIXes 6 (rest), 8 and 11 on `fix/five-lens-should-fixes-2026-12-14`, draft pull request → `fix/five-lens-must-fixes` (unattended cloud run)
+
+Nothing is deployed. All data is synthetic. Synthetic personas are not real customers. Calibration uses
+synthetic labels only.
+
+**Base (D-027):** PR #7 was not merged, so this branch is cut from its head 08a388c and the PR is stacked on #7.
+Tests and docs only: no file under `src/` or `fixtures/` changed, and no score, rank or expected value moved.
+
+**Built:**
+
+- **Item 11 (D-028):** `tests/pl11_allowlist.txt` is now one row per allowed occurrence, `<path>\t<line>`,
+  counted (14 rows). A copy of an allowed line in another file, or a second copy in its own file, fails. In
+  `examples/` a line passes only if the word is gone once the full statement is removed. A test probes all three
+  on a copy of the scanned tree.
+- **Item 8 (D-029):** `tests/test_regressions.py`: claim blocking and per-term substantiation through `score`
+  (none, one of two, blank evidence, all backed), per-term evidence in `claims`, the reading boundary, one match
+  per spelling. `tests/test_report.py`: a real E-36 HTML test (inputs copied in reverse order give the
+  checked-in `report.html`); every hex colour in any property and form must be listed; the border `#767676` at
+  3:1. `tests/test_scaffold.py`: a scan for `__import__`, `importlib`, `exec`, `eval`, `compile`, `environ`,
+  `getenv`, `from os import …` and forbidden module names as strings, with a test per bypass.
+- **Mutation probe, this run's own 17 mutants of `scoring.py` and `checks.py`:** before, 4 survived (M-e blank
+  evidence, M-f per-term evidence, M-k reading boundary, M-q one match per spelling); after, 1 (M-k, which gives
+  the same points: an equivalent mutant).
+- **Item 6 (D-030), not built here:** the remaining wording is only in the published exec brief, and this run
+  calls no connector. Suggested edits for you are below.
+
+**Gate, cloud session (same commands as `ci.yml`):** `uv sync --locked` "Resolved 28 packages in 1ms";
+ruff check "All checks passed!"; ruff format "39 files already formatted"; mypy "Success: no issues found in 24
+source files"; pytest "154 passed in 3.08s" (135 on #7).
+
+**Not verified:** CI on the new PR; the brief itself (not opened); the review's own mutant list (not in its
+file, so this run used its own); E-36 HTML under other hash seeds (one run).
+
+**Open:**
+
+- You: review the draft PR (stacked on #7; it merges after #7).
+- You: in the brief "persona-lab in Brief", (1) where L1 is called "clean", say what it scored instead: 0 of 15
+  reading and 0 of 10 length for both personas that see it (`examples/results.json`); (2) cut "general brand
+  and legal review practice" and "usually means…", or mark them as the rubric's illustrative assumptions
+  (`fixtures/rubric.yaml` line 1 says the rubric was made up for the examples). Or tell a run it may edit it.
+- Earlier hand steps below still stand.
+
+## ▶ 2026-12-12: five-lens must-fixes on `fix/five-lens-must-fixes`, draft pull request → `phase-4` (unattended cloud run)
+
+Nothing is deployed. All data is synthetic. Synthetic personas are not real customers.
+
+**Base:** `phase-4` at 10163f7 (the stored prompt said 2ea44e3; D-021 and the Phase 5 plan had landed since). D-024.
+
+**Fixed (4 of 4 must-fixes from `docs/reviews/five-lens-2026-12-11.md`):**
+
+1. Brief: the three claims corrected in the published brief, same URL, version 2 (D-025). Also from item 6: the
+   finance-lead table notes 4 of 5 judge ratings are the neutral default; "Nineteen numbered decisions" removed.
+2. `report` validates the results JSON strictly and renders the statement, tie note and caveat from constants (D-022).
+3. `check` validates the judge prompt, responses and labels like `score` (D-023); DEMO.md updated.
+4. PL-04 sockets-disabled test now runs `report` too, and fails if a command is added without it.
+
+**SHOULD-FIXes done:** item 9 (doc status lines) and item 10 (`--out <dir>`, `*.yml`, unhashable key exit 2). Left:
+5, 6 (rest), 7, 8, 11, 12 and NICE 13 to 16 (D-026).
+
+**Gate, cloud session:** `uv sync --locked` OK; ruff check "All checks passed!"; ruff format "38 files already
+formatted"; mypy "Success: no issues found in 23 source files"; pytest "135 passed" (111 before). With the old
+`src/`, 22 of the new tests fail (checked by stashing the source changes).
+
+**Not verified:** the corrected brief was not viewed in a browser; the brief's figure "111 automated checks"
+describes `phase-4` and becomes 135 if this PR merges; DEMO.md commands other than `check` were not re-run.
+
+**Open:**
+
+- You: review the draft PR into `phase-4` and the brief's version 2; the holds on #3 and #4 stay until you do.
+- You: decide review items 1, 7 and 8 under "Decisions for Shane" (merge policy vs D-001, judge scale, E4-3).
+- Earlier hand steps below (share the brief, LinkedIn go, real-name check) still stand.
 
 ## ▶ 2026-12-09: Phase 4 built on `phase-4`, draft pull request → `phase-3` (local session)
 

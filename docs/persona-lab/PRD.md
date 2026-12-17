@@ -1,6 +1,6 @@
 # persona-lab PRD: Synthetic Persona Message Tester
 
-Status: draft for Shane's review. A Lab Intelligence build-log project by Shane LaBounty, written as a
+Status: the spec the build follows; Shane answered its open questions on 2026-12-08 (D-002 to D-012). A Lab Intelligence build-log project by Shane LaBounty, written as a
 portfolio piece. Decisions in `docs/persona-lab/DECISIONS.md` outrank this document where they differ.
 
 > **Synthetic personas are not real customers.** Every persona, company, product, message and label in this
