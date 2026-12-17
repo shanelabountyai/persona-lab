@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import unicodedata
 from pathlib import Path
+from string import Template
 from typing import Any
 
 import yaml
 from pydantic import BaseModel, ValidationError
 
 from persona_lab.errors import InputError
-from persona_lab.models import Persona, Rubric, Variant, VariantSet
+from persona_lab.models import JudgeFile, LabelFile, Persona, Rubric, Variant, VariantSet
 
 
 class _DuplicateKey(Exception):
@@ -120,3 +121,48 @@ def load_rubric(path: Path) -> Rubric:
     rubric = _validate(Rubric, read_yaml(path), path)
     rubric._path = path.as_posix()
     return rubric
+
+
+def _check_refs(
+    path: Path, what: str, pairs: list[tuple[str, str]], personas: list[Persona], variants: list[Variant]
+) -> None:
+    persona_ids, variant_ids = {p.id for p in personas}, {v.id for v in variants}
+    for i, (persona, variant) in enumerate(pairs):
+        if persona not in persona_ids:
+            raise InputError(path.as_posix(), f"{what}.{i}.persona", f"unknown persona {persona!r}")
+        if variant not in variant_ids:
+            raise InputError(path.as_posix(), f"{what}.{i}.variant", f"unknown variant {variant!r}")
+
+
+def load_judge(path: Path, personas: list[Persona], variants: list[Variant]) -> JudgeFile:
+    """Recorded judge replies. Each must name a loaded persona and variant."""
+    judge = _validate(JudgeFile, read_yaml(path), path)
+    _check_refs(path, "responses", [(r.persona, r.variant) for r in judge.responses], personas, variants)
+    judge._path = path.as_posix()
+    return judge
+
+
+def load_labels(path: Path, personas: list[Persona], variants: list[Variant]) -> LabelFile:
+    """Synthetic calibration labels. Each must name a loaded persona and variant."""
+    labels = _validate(LabelFile, read_yaml(path), path)
+    _check_refs(path, "labels", [(x.persona, x.variant) for x in labels.labels], personas, variants)
+    labels._path = path.as_posix()
+    return labels
+
+
+PROMPT_FIELDS = frozenset({"persona", "channel", "text"})
+
+
+def load_prompt(path: Path) -> Template:
+    """The judge prompt: a ``string.Template`` using only ``$persona``, ``$channel`` and ``$text``."""
+    name = path.as_posix()
+    try:
+        template = Template(unicodedata.normalize("NFC", path.read_text(encoding="utf-8")))
+    except (OSError, UnicodeDecodeError) as exc:
+        raise InputError(name, "(file)", f"cannot read: {exc}") from None
+    if not template.is_valid():
+        raise InputError(name, "(file)", "not a valid template (a lone '$'? write '$$')")
+    unknown = sorted(set(template.get_identifiers()) - PROMPT_FIELDS)
+    if unknown:
+        raise InputError(name, "(file)", f"unknown placeholder(s) {unknown}; allowed {sorted(PROMPT_FIELDS)}")
+    return template

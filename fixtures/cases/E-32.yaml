@@ -1,0 +1,11 @@
+id: E-32
+title: Ranking for cafe-owner over the shipped variants, with a tie and a blocked variant
+cases:
+  - check: rank
+    persona: cafe-owner
+    expect:
+      ranking:                   # [rank, variant, total, tied, blocked]
+        - [1, E1, 75, false, false]
+        - [2, E2, 70, true, false]
+        - [2, E3, 70, true, false]
+        - [4, E4, 60, false, true]

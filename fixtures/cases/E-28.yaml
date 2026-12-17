@@ -1,0 +1,10 @@
+id: E-28
+title: Full score, cafe-owner and E1
+cases:
+  - check: score
+    persona: cafe-owner
+    variant: {id: E1, text: "Your weekend rush, forecast"}
+    expect:
+      points: [10, 10, 10, 10, 5, 5, 5, 0, 20]   # reading .. objections, then judge
+      total: 75
+      blocked: false

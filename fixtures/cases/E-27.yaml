@@ -1,0 +1,6 @@
+id: E-27
+title: A judge rating above 5 is an input error naming the file and key (exit 2 is in test_cli.py)
+cases:
+  - check: judge_file
+    file: fixtures/invalid/judge-rating-too-high.yaml
+    expect: {error_key: responses.0.rating}

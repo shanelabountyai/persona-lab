@@ -1,0 +1,7 @@
+id: E-29
+title: Full score, cafe-owner and E2 (no disclaimer)
+cases:
+  - check: score
+    persona: cafe-owner
+    variant: {id: E2, text: "Start a free trial today"}
+    expect: {points: [15, 10, 10, 10, 0, 5, 0, 5, 15], total: 70, blocked: false}

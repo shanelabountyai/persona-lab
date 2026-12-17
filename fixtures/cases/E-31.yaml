@@ -1,0 +1,11 @@
+id: E-31
+title: Full score, cafe-owner and E4 (banned term, so blocked)
+cases:
+  - check: reading
+    persona: cafe-owner
+    variant: {text: "A risk-free start for your café"}
+    expect: {n: -776, grade: 0}
+  - check: score
+    persona: cafe-owner
+    variant: {id: E4, text: "A risk-free start for your café"}
+    expect: {points: [15, 10, 0, 10, 5, 5, 0, 0, 15], total: 60, blocked: true}

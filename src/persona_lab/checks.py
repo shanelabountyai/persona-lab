@@ -13,7 +13,7 @@ from persona_lab.models import Persona, Rubric, Variant
 from persona_lab.text import length as text_length
 from persona_lab.text import letters, matches, sentences, tokens
 
-Fact = int | bool | tuple[str, ...]
+Fact = int | bool | str | tuple[str, ...]
 
 
 @dataclass(frozen=True)

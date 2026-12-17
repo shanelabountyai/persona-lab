@@ -1,0 +1,7 @@
+id: E-30
+title: Full score, cafe-owner and E3
+cases:
+  - check: score
+    persona: cafe-owner
+    variant: {id: E3, text: "Count less. Bake more."}
+    expect: {points: [15, 10, 10, 10, 5, 5, 0, 0, 15], total: 70, blocked: false}

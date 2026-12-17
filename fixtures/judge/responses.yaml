@@ -1,0 +1,30 @@
+# Hand-written fake-judge responses. Synthetic: no model was called and the ratings are invented.
+# Regenerate the hashes with `uv run python scripts/prompt_hashes.py` after changing prompt.txt or a persona.
+model: fake-judge-v1
+source: Hand-written fixture responses (synthetic)
+responses:
+  - persona: cafe-owner
+    variant: E1
+    prompt_sha256: "e2832a012d44ddb35d3e023839114c8cd712b5d3b346531027bfb8b87b02bb8d"
+    rating: 4
+    rationale: Names the weekend rush this owner plans around.
+  - persona: cafe-owner
+    variant: E3
+    prompt_sha256: "01b9b3fe1c4bf9ff3aeeedbfbcc9bec34de68622c911989aea17b5967614d88f"
+    rating: 3
+    rationale: Short and friendly, but says nothing about waste or stock.
+  - persona: ops-manager
+    variant: L1
+    prompt_sha256: "b25076a6c6915c83d204873c8ec53cfb8df2a72820ea68ecff3f641bb0999c78"
+    rating: 5
+    rationale: Leads with multi-site and integration, the two things this persona asks about first.
+  - persona: finance-lead
+    variant: L1
+    prompt_sha256: "bb75b73eb59f23f6d09aacea0d6ccb1e1a97d4ee9a0d1c371751a0226daaed1e"
+    rating: 2
+    rationale: Says nothing about cost, payback or margin.
+  - persona: ops-manager
+    variant: E1
+    prompt_sha256: "c892c812f1ecae5c7b8d54d18b7315821250ebc16ebb5ed08881b6ecfff07a08"
+    rating: 1
+    rationale: Speaks to one café's weekend, not a plan across sites.

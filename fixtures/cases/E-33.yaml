@@ -1,0 +1,6 @@
+id: E-33
+title: A landing variant is not scored for cafe-owner (channels email and ad)
+cases:
+  - check: rank
+    persona: cafe-owner
+    expect: {not_scored: [L1]}

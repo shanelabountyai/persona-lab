@@ -1,0 +1,14 @@
+id: E-35
+title: Calibration where every pair gets a template reply
+cases:
+  - check: calibrate
+    labels:                      # replaces the shipped labels for this case
+      - {persona: cafe-owner, variant: E2, rating: 3}
+      - {persona: cafe-owner, variant: E4, rating: 1}
+    expect:
+      excluded: 2
+      n: 0
+      exact: no comparable pairs
+      exact_percent: null
+      within_one: no comparable pairs
+      within_one_percent: null

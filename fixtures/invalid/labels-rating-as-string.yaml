@@ -1,0 +1,3 @@
+labeller: synthetic (written for the demo; not a real reviewer)
+labels:
+  - {persona: cafe-owner, variant: E1, rating: "4"}

@@ -6,7 +6,7 @@ can name its sources. Those are set by :mod:`persona_lab.load`, never read from 
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
@@ -163,4 +163,48 @@ class Rubric(_Located):
     @classmethod
     def _unique_disclaimers(cls, values: list[Disclaimer]) -> list[Disclaimer]:
         _unique([d.id for d in values], "disclaimer id")
+        return values
+
+
+Rating = Annotated[int, Field(ge=0, le=5)]
+
+
+class JudgeResponse(_Model):
+    persona: str = Field(pattern=_SLUG)
+    variant: str = Field(pattern=r"^[A-Za-z0-9-]+$")
+    prompt_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    rating: Rating
+    rationale: str = Field(min_length=1)
+
+
+class JudgeFile(_Located):
+    """Recorded fake-judge replies (PRD 4.4). At most one per (persona, variant)."""
+
+    model: str = Field(min_length=1)
+    source: str = Field(min_length=1)
+    responses: list[JudgeResponse]
+
+    @field_validator("responses")
+    @classmethod
+    def _unique_pairs(cls, values: list[JudgeResponse]) -> list[JudgeResponse]:
+        _unique([f"{r.persona}/{r.variant}" for r in values], "persona/variant pair")
+        return values
+
+
+class Label(_Model):
+    persona: str = Field(pattern=_SLUG)
+    variant: str = Field(pattern=r"^[A-Za-z0-9-]+$")
+    rating: Rating
+
+
+class LabelFile(_Located):
+    """Synthetic calibration labels (PRD 4.5). At most one per (persona, variant)."""
+
+    labeller: str = Field(min_length=1)
+    labels: list[Label]
+
+    @field_validator("labels")
+    @classmethod
+    def _unique_pairs(cls, values: list[Label]) -> list[Label]:
+        _unique([f"{label.persona}/{label.variant}" for label in values], "persona/variant pair")
         return values

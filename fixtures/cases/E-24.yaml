@@ -1,0 +1,7 @@
+id: E-24
+title: Recorded judge reply with a matching prompt hash
+cases:
+  - check: judge
+    persona: cafe-owner
+    variant: {id: E1, text: "Your weekend rush, forecast"}
+    expect: {rating: 4, points: 20, origin: fixture}
