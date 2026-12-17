@@ -314,7 +314,7 @@ def test_pl11_scanner_catches_a_new_occurrence(tmp_path: Path) -> None:
 # Five-lens item 8 (D-029): the palette tests above read only `color:` and `background:` with six hex digits.
 HEX = re.compile(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])")
 # Non-text colours in CSS, with the backgrounds they sit on. WCAG 1.4.11 asks 3:1 for them.
-NON_TEXT = (("cell border", "#767676", ("#ffffff", "#e8e8e8")),)
+NON_TEXT = (("cell border", "#767676", ("#ffffff", "#e8e8e8", "#eef1f4")),)
 
 
 def _six(hex_colour: str) -> str:

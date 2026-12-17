@@ -32,7 +32,7 @@ PALETTE = (
     ("tied", "#1f3a5f", "#e7eef7"),
 )
 _P = {name: (fg, bg) for name, fg, bg in PALETTE}
-_LINE = "#d0d5dc"  # borders only, never text
+_LINE = "#767676"  # borders only, never text; 3:1 against every background it sits on (D-033)
 CSS = (
     f'body{{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;'
     f"color:{_P['body'][0]};background:{_P['body'][1]}}}"
