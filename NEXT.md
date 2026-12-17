@@ -1,5 +1,47 @@
 # NEXT: persona-lab
 
+## ▶ 2026-12-14: five-lens SHOULD-FIXes 6 (rest), 8 and 11 on `fix/five-lens-should-fixes-2026-12-14`, draft pull request → `fix/five-lens-must-fixes` (unattended cloud run)
+
+Nothing is deployed. All data is synthetic. Synthetic personas are not real customers. Calibration uses
+synthetic labels only.
+
+**Base (D-027):** PR #7 was not merged, so this branch is cut from its head 08a388c and the PR is stacked on #7.
+Tests and docs only: no file under `src/` or `fixtures/` changed, and no score, rank or expected value moved.
+
+**Built:**
+
+- **Item 11 (D-028):** `tests/pl11_allowlist.txt` is now one row per allowed occurrence, `<path>\t<line>`,
+  counted (14 rows). A copy of an allowed line in another file, or a second copy in its own file, fails. In
+  `examples/` a line passes only if the word is gone once the full statement is removed. A test probes all three
+  on a copy of the scanned tree.
+- **Item 8 (D-029):** `tests/test_regressions.py`: claim blocking and per-term substantiation through `score`
+  (none, one of two, blank evidence, all backed), per-term evidence in `claims`, the reading boundary, one match
+  per spelling. `tests/test_report.py`: a real E-36 HTML test (inputs copied in reverse order give the
+  checked-in `report.html`); every hex colour in any property and form must be listed; the border `#767676` at
+  3:1. `tests/test_scaffold.py`: a scan for `__import__`, `importlib`, `exec`, `eval`, `compile`, `environ`,
+  `getenv`, `from os import …` and forbidden module names as strings, with a test per bypass.
+- **Mutation probe, this run's own 17 mutants of `scoring.py` and `checks.py`:** before, 4 survived (M-e blank
+  evidence, M-f per-term evidence, M-k reading boundary, M-q one match per spelling); after, 1 (M-k, which gives
+  the same points: an equivalent mutant).
+- **Item 6 (D-030), not built here:** the remaining wording is only in the published exec brief, and this run
+  calls no connector. Suggested edits for you are below.
+
+**Gate, cloud session (same commands as `ci.yml`):** `uv sync --locked` "Resolved 28 packages in 1ms";
+ruff check "All checks passed!"; ruff format "39 files already formatted"; mypy "Success: no issues found in 24
+source files"; pytest "154 passed in 3.08s" (135 on #7).
+
+**Not verified:** CI on the new PR; the brief itself (not opened); the review's own mutant list (not in its
+file, so this run used its own); E-36 HTML under other hash seeds (one run).
+
+**Open:**
+
+- You: review the draft PR (stacked on #7; it merges after #7).
+- You: in the brief "persona-lab in Brief", (1) where L1 is called "clean", say what it scored instead: 0 of 15
+  reading and 0 of 10 length for both personas that see it (`examples/results.json`); (2) cut "general brand
+  and legal review practice" and "usually means…", or mark them as the rubric's illustrative assumptions
+  (`fixtures/rubric.yaml` line 1 says the rubric was made up for the examples). Or tell a run it may edit it.
+- Earlier hand steps below still stand.
+
 ## ▶ 2026-12-12: five-lens must-fixes on `fix/five-lens-must-fixes`, draft pull request → `phase-4` (unattended cloud run)
 
 Nothing is deployed. All data is synthetic. Synthetic personas are not real customers.

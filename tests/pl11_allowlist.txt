@@ -1,12 +1,14 @@
-# Synthetic persona. Not a real person or customer.
-- **Not deployed.** Never write that persona-lab is live, launched or in production, or that it has customers
-- **Synthetic personas are not real customers.** Results describe invented messages scored against invented
-- Never name PMI. Never use a "26 to 3" figure.
-> **Synthetic personas are not real customers.** Every persona, company, product, message and label in this
-> **Synthetic personas are not real customers.** Results describe invented messages scored against invented
-customers.**
-live, launched, in production, users, PMI and "26 to 3", and allows "customers" only in the
-or users. Never deploy it, host it or create an account for it.
-real customer.
-Synthetic personas are not real customers. Results are not a substitute for testing with real people. Synthetic data only. No model call. Not deployed.
-Synthetic personas are not real customers. Synthetic data only. No model call. Not deployed.
+CLAUDE.md	- **Synthetic personas are not real customers.** Results describe invented messages scored against invented
+CLAUDE.md	- **Not deployed.** Never write that persona-lab is live, launched or in production, or that it has customers
+CLAUDE.md	or users. Never deploy it, host it or create an account for it.
+CLAUDE.md	- Never name PMI. Never use a "26 to 3" figure.
+README.md	> **Synthetic personas are not real customers.** Results describe invented messages scored against invented
+docs/DEMO.md	Synthetic personas are not real customers. Results are not a substitute for testing with real people. Synthetic data only. No model call. Not deployed.
+docs/RELEASE_NOTES.md	Synthetic personas are not real customers. Synthetic data only. No model call. Not deployed.
+docs/persona-lab/PRD.md	> **Synthetic personas are not real customers.** Every persona, company, product, message and label in this
+docs/persona-lab/PRD.md	live, launched, in production, users, PMI and "26 to 3", and allows "customers" only in the
+fixtures/README.md	customers.**
+fixtures/judge/prompt.txt	real customer.
+fixtures/personas/cafe-owner.yaml	# Synthetic persona. Not a real person or customer.
+fixtures/personas/finance-lead.yaml	# Synthetic persona. Not a real person or customer.
+fixtures/personas/ops-manager.yaml	# Synthetic persona. Not a real person or customer.
