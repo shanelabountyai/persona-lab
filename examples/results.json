@@ -1,0 +1,2341 @@
+{
+  "calibration": {
+    "caveat": "Synthetic labels only. The labels and the fixture judge responses were written by the same author, so agreement shows only that the two files are consistent with each other. It is not evidence that the judge matches real reviewers.",
+    "exact": {
+      "k": 3,
+      "n": 5,
+      "percent": 60,
+      "text": "3 of 5 (60%)"
+    },
+    "excluded_template": 1,
+    "label": "synthetic labels only",
+    "labeller": "synthetic (written for the demo; not a real reviewer)",
+    "n": 5,
+    "pairs": [
+      {
+        "judge": 4,
+        "label": 4,
+        "origin": "fixture",
+        "persona": "cafe-owner",
+        "variant": "E1"
+      },
+      {
+        "judge": 3,
+        "label": 3,
+        "origin": "template",
+        "persona": "cafe-owner",
+        "variant": "E2"
+      },
+      {
+        "judge": 3,
+        "label": 3,
+        "origin": "fixture",
+        "persona": "cafe-owner",
+        "variant": "E3"
+      },
+      {
+        "judge": 2,
+        "label": 4,
+        "origin": "fixture",
+        "persona": "finance-lead",
+        "variant": "L1"
+      },
+      {
+        "judge": 1,
+        "label": 1,
+        "origin": "fixture",
+        "persona": "ops-manager",
+        "variant": "E1"
+      },
+      {
+        "judge": 5,
+        "label": 4,
+        "origin": "fixture",
+        "persona": "ops-manager",
+        "variant": "L1"
+      }
+    ],
+    "within_one": {
+      "k": 4,
+      "n": 5,
+      "percent": 80,
+      "text": "4 of 5 (80%)"
+    }
+  },
+  "inputs": {
+    "fixtures/calibration/labels.yaml": "8efd5af6fbeb2f5d9d2b900ee2d66ba2425428e01dc8a58d65266d905e6a28b7",
+    "fixtures/judge/prompt.txt": "809d26c7f30cccc2388811505e37111e751027e0a9ac3188c92fb39cfdb56d76",
+    "fixtures/judge/responses.yaml": "c1d099ff34fb8d2709cad8dad8772154cfe11a000bf9993f7cbca0b4685f7729",
+    "fixtures/personas/cafe-owner.yaml": "2b268b8b32aba4a049291a9623a347cd94b77abf20707b2c8ef5c129b6e7371e",
+    "fixtures/personas/finance-lead.yaml": "bee7a6b925a5ecabedf8d7847fd27178893bf548f0d3953b5f71442b04488161",
+    "fixtures/personas/ops-manager.yaml": "8ab76cbb59e636bcdec15e950b180803ed43c6ca98a806da41f0ffed1b3c3547",
+    "fixtures/rubric.yaml": "eba7aa6ae48b7b80217e6c4d1232e7be2b14fec9e5abacc18237c07cc7425ed9",
+    "fixtures/variants/landing.yaml": "ffe946faf0e27a3989aceba5fa93a8486a4f600c6bee430a58e7a0360bc8cedc",
+    "fixtures/variants/spring-email.yaml": "43e4f7cf2c0b733ee4e27dcd7469cf7039c6c2a66f4814448a4fac8a1302e50b"
+  },
+  "judge": {
+    "file": "fixtures/judge/responses.yaml",
+    "model": "fake-judge-v1",
+    "source": "Hand-written fixture responses (synthetic)"
+  },
+  "personas": [
+    {
+      "channels": [
+        "email",
+        "ad"
+      ],
+      "goals": [
+        "Stop throwing away unsold bakes"
+      ],
+      "id": "cafe-owner",
+      "name": "Owner-operator, single café",
+      "not_scored": [
+        "L1"
+      ],
+      "pairs": [
+        {
+          "blocked": false,
+          "judge_origin": "fixture",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 23,
+                "grade": 8,
+                "n": 3061,
+                "s": 1,
+                "w": 4
+              },
+              "detail": "ARI grade 8, 1 over this persona's maximum of 7; 5 points off per grade over.",
+              "max_points": 15,
+              "points": 10,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 27,
+                "limit": 60
+              },
+              "detail": "27 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": false,
+                "matched": []
+              },
+              "detail": "No banned term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E1.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [],
+                "required": []
+              },
+              "detail": "No disclaimer required.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E1.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": [
+                  "weekend rush"
+                ]
+              },
+              "detail": "Uses this persona's words: 'weekend rush'.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 3
+              },
+              "detail": "Covers 0 of 3 objections; 15 x 0 // 3.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "fixture",
+                "rating": 4
+              },
+              "detail": "Judge rating 4 of 5 (fixture): Names the weekend rush this owner plans around.",
+              "max_points": 25,
+              "points": 20,
+              "sources": [
+                "fixtures/judge/responses.yaml#cafe-owner/E1",
+                "fixtures/rubric.yaml#weights.judge_per_point"
+              ]
+            }
+          ],
+          "total": 75,
+          "variant": "E1"
+        },
+        {
+          "blocked": false,
+          "judge_origin": "template",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 20,
+                "grade": 0,
+                "n": -45,
+                "s": 1,
+                "w": 5
+              },
+              "detail": "ARI grade 0, within this persona's maximum of 7.",
+              "max_points": 15,
+              "points": 15,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 24,
+                "limit": 60
+              },
+              "detail": "24 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": false,
+                "matched": []
+              },
+              "detail": "No banned term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E2.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [
+                  "trial"
+                ],
+                "required": [
+                  "trial"
+                ]
+              },
+              "detail": "Required disclaimer(s) 'trial' missing.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E2.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": []
+              },
+              "detail": "Uses none of this persona's words.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [
+                  "price"
+                ],
+                "total": 3
+              },
+              "detail": "Covers 1 of 3 objections: 'price'; 15 x 1 // 3.",
+              "max_points": 15,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "template",
+                "rating": 3
+              },
+              "detail": "Judge rating 3 of 5 (template): No recorded judge response for persona cafe-owner and variant E2; neutral rating 3 of 5 applied.",
+              "max_points": 25,
+              "points": 15,
+              "sources": [
+                "fixtures/rubric.yaml#weights.judge_per_point",
+                "template:neutral"
+              ]
+            }
+          ],
+          "total": 70,
+          "variant": "E2"
+        },
+        {
+          "blocked": false,
+          "judge_origin": "fixture",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 17,
+                "grade": 0,
+                "n": -330,
+                "s": 2,
+                "w": 4
+              },
+              "detail": "ARI grade 0, within this persona's maximum of 7.",
+              "max_points": 15,
+              "points": 15,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 22,
+                "limit": 60
+              },
+              "detail": "22 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": false,
+                "matched": []
+              },
+              "detail": "No banned term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E3.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [],
+                "required": []
+              },
+              "detail": "No disclaimer required.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E3.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": []
+              },
+              "detail": "Uses none of this persona's words.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 3
+              },
+              "detail": "Covers 0 of 3 objections; 15 x 0 // 3.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "fixture",
+                "rating": 3
+              },
+              "detail": "Judge rating 3 of 5 (fixture): Short and friendly, but says nothing about waste or stock.",
+              "max_points": 25,
+              "points": 15,
+              "sources": [
+                "fixtures/judge/responses.yaml#cafe-owner/E3",
+                "fixtures/rubric.yaml#weights.judge_per_point"
+              ]
+            }
+          ],
+          "total": 70,
+          "variant": "E3"
+        },
+        {
+          "blocked": true,
+          "judge_origin": "template",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 25,
+                "grade": 0,
+                "n": -776,
+                "s": 1,
+                "w": 7
+              },
+              "detail": "ARI grade 0, within this persona's maximum of 7.",
+              "max_points": 15,
+              "points": 15,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 31,
+                "limit": 60
+              },
+              "detail": "31 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": true,
+                "matched": [
+                  "risk-free"
+                ]
+              },
+              "detail": "Banned term(s) 'risk-free'; the variant is blocked.",
+              "max_points": 10,
+              "points": 0,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E4.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [],
+                "required": []
+              },
+              "detail": "No disclaimer required.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E4.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": []
+              },
+              "detail": "Uses none of this persona's words.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 3
+              },
+              "detail": "Covers 0 of 3 objections; 15 x 0 // 3.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/cafe-owner.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "template",
+                "rating": 3
+              },
+              "detail": "Judge rating 3 of 5 (template): No recorded judge response for persona cafe-owner and variant E4; neutral rating 3 of 5 applied.",
+              "max_points": 25,
+              "points": 15,
+              "sources": [
+                "fixtures/rubric.yaml#weights.judge_per_point",
+                "template:neutral"
+              ]
+            }
+          ],
+          "total": 60,
+          "variant": "E4"
+        }
+      ],
+      "ranking": [
+        {
+          "blocked": false,
+          "rank": 1,
+          "tied": false,
+          "total": 75,
+          "variant": "E1"
+        },
+        {
+          "blocked": false,
+          "rank": 2,
+          "tied": true,
+          "total": 70,
+          "variant": "E2"
+        },
+        {
+          "blocked": false,
+          "rank": 2,
+          "tied": true,
+          "total": 70,
+          "variant": "E3"
+        },
+        {
+          "blocked": true,
+          "rank": 4,
+          "tied": false,
+          "total": 60,
+          "variant": "E4"
+        }
+      ],
+      "role": "Owns and runs one café; does the ordering on Sunday nights",
+      "source": "fixtures/personas/cafe-owner.yaml"
+    },
+    {
+      "channels": [
+        "landing",
+        "email"
+      ],
+      "goals": [
+        "Lower cost of goods without cutting quality"
+      ],
+      "id": "finance-lead",
+      "name": "Finance lead, regional bakery group",
+      "not_scored": [],
+      "pairs": [
+        {
+          "blocked": false,
+          "judge_origin": "template",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 23,
+                "grade": 8,
+                "n": 3061,
+                "s": 1,
+                "w": 4
+              },
+              "detail": "ARI grade 8, within this persona's maximum of 12.",
+              "max_points": 15,
+              "points": 15,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 27,
+                "limit": 60
+              },
+              "detail": "27 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": false,
+                "matched": []
+              },
+              "detail": "No banned term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E1.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [],
+                "required": []
+              },
+              "detail": "No disclaimer required.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E1.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": []
+              },
+              "detail": "Uses none of this persona's words.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 2
+              },
+              "detail": "Covers 0 of 2 objections; 15 x 0 // 2.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "template",
+                "rating": 3
+              },
+              "detail": "Judge rating 3 of 5 (template): No recorded judge response for persona finance-lead and variant E1; neutral rating 3 of 5 applied.",
+              "max_points": 25,
+              "points": 15,
+              "sources": [
+                "fixtures/rubric.yaml#weights.judge_per_point",
+                "template:neutral"
+              ]
+            }
+          ],
+          "total": 70,
+          "variant": "E1"
+        },
+        {
+          "blocked": false,
+          "judge_origin": "template",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 20,
+                "grade": 0,
+                "n": -45,
+                "s": 1,
+                "w": 5
+              },
+              "detail": "ARI grade 0, within this persona's maximum of 12.",
+              "max_points": 15,
+              "points": 15,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 24,
+                "limit": 60
+              },
+              "detail": "24 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": false,
+                "matched": []
+              },
+              "detail": "No banned term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E2.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [
+                  "trial"
+                ],
+                "required": [
+                  "trial"
+                ]
+              },
+              "detail": "Required disclaimer(s) 'trial' missing.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E2.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": []
+              },
+              "detail": "Uses none of this persona's words.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 2
+              },
+              "detail": "Covers 0 of 2 objections; 15 x 0 // 2.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "template",
+                "rating": 3
+              },
+              "detail": "Judge rating 3 of 5 (template): No recorded judge response for persona finance-lead and variant E2; neutral rating 3 of 5 applied.",
+              "max_points": 25,
+              "points": 15,
+              "sources": [
+                "fixtures/rubric.yaml#weights.judge_per_point",
+                "template:neutral"
+              ]
+            }
+          ],
+          "total": 65,
+          "variant": "E2"
+        },
+        {
+          "blocked": false,
+          "judge_origin": "template",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 17,
+                "grade": 0,
+                "n": -330,
+                "s": 2,
+                "w": 4
+              },
+              "detail": "ARI grade 0, within this persona's maximum of 12.",
+              "max_points": 15,
+              "points": 15,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 22,
+                "limit": 60
+              },
+              "detail": "22 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": false,
+                "matched": []
+              },
+              "detail": "No banned term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E3.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [],
+                "required": []
+              },
+              "detail": "No disclaimer required.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E3.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": []
+              },
+              "detail": "Uses none of this persona's words.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 2
+              },
+              "detail": "Covers 0 of 2 objections; 15 x 0 // 2.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "template",
+                "rating": 3
+              },
+              "detail": "Judge rating 3 of 5 (template): No recorded judge response for persona finance-lead and variant E3; neutral rating 3 of 5 applied.",
+              "max_points": 25,
+              "points": 15,
+              "sources": [
+                "fixtures/rubric.yaml#weights.judge_per_point",
+                "template:neutral"
+              ]
+            }
+          ],
+          "total": 70,
+          "variant": "E3"
+        },
+        {
+          "blocked": true,
+          "judge_origin": "template",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 25,
+                "grade": 0,
+                "n": -776,
+                "s": 1,
+                "w": 7
+              },
+              "detail": "ARI grade 0, within this persona's maximum of 12.",
+              "max_points": 15,
+              "points": 15,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 31,
+                "limit": 60
+              },
+              "detail": "31 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": true,
+                "matched": [
+                  "risk-free"
+                ]
+              },
+              "detail": "Banned term(s) 'risk-free'; the variant is blocked.",
+              "max_points": 10,
+              "points": 0,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E4.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [],
+                "required": []
+              },
+              "detail": "No disclaimer required.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E4.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": []
+              },
+              "detail": "Uses none of this persona's words.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 2
+              },
+              "detail": "Covers 0 of 2 objections; 15 x 0 // 2.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "template",
+                "rating": 3
+              },
+              "detail": "Judge rating 3 of 5 (template): No recorded judge response for persona finance-lead and variant E4; neutral rating 3 of 5 applied.",
+              "max_points": 25,
+              "points": 15,
+              "sources": [
+                "fixtures/rubric.yaml#weights.judge_per_point",
+                "template:neutral"
+              ]
+            }
+          ],
+          "total": 60,
+          "variant": "E4"
+        },
+        {
+          "blocked": false,
+          "judge_origin": "fixture",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 70,
+                "grade": 15,
+                "n": 15447,
+                "s": 1,
+                "w": 11
+              },
+              "detail": "ARI grade 15, 3 over this persona's maximum of 12; 5 points off per grade over.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 80,
+                "limit": 70
+              },
+              "detail": "80 characters; the landing limit is 70, so it is over.",
+              "max_points": 10,
+              "points": 0,
+              "sources": [
+                "fixtures/rubric.yaml#limits.landing",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": false,
+                "matched": []
+              },
+              "detail": "No banned term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/landing.yaml#variants.L1.substantiation",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [],
+                "required": []
+              },
+              "detail": "No disclaimer required.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/landing.yaml#variants.L1.disclaimer",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": []
+              },
+              "detail": "Uses none of this persona's words.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 2
+              },
+              "detail": "Covers 0 of 2 objections; 15 x 0 // 2.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/finance-lead.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "fixture",
+                "rating": 2
+              },
+              "detail": "Judge rating 2 of 5 (fixture): Says nothing about cost, payback or margin.",
+              "max_points": 25,
+              "points": 10,
+              "sources": [
+                "fixtures/judge/responses.yaml#finance-lead/L1",
+                "fixtures/rubric.yaml#weights.judge_per_point"
+              ]
+            }
+          ],
+          "total": 40,
+          "variant": "L1"
+        }
+      ],
+      "ranking": [
+        {
+          "blocked": false,
+          "rank": 1,
+          "tied": true,
+          "total": 70,
+          "variant": "E1"
+        },
+        {
+          "blocked": false,
+          "rank": 1,
+          "tied": true,
+          "total": 70,
+          "variant": "E3"
+        },
+        {
+          "blocked": false,
+          "rank": 3,
+          "tied": false,
+          "total": 65,
+          "variant": "E2"
+        },
+        {
+          "blocked": false,
+          "rank": 4,
+          "tied": false,
+          "total": 40,
+          "variant": "L1"
+        },
+        {
+          "blocked": true,
+          "rank": 5,
+          "tied": false,
+          "total": 60,
+          "variant": "E4"
+        }
+      ],
+      "role": "Signs off software spend for a regional bakery group",
+      "source": "fixtures/personas/finance-lead.yaml"
+    },
+    {
+      "channels": [
+        "email",
+        "landing"
+      ],
+      "goals": [
+        "One forecast view across all sites",
+        "Fewer stockouts on the weekend"
+      ],
+      "id": "ops-manager",
+      "name": "Operations manager, six-site bakery chain",
+      "not_scored": [],
+      "pairs": [
+        {
+          "blocked": false,
+          "judge_origin": "fixture",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 23,
+                "grade": 8,
+                "n": 3061,
+                "s": 1,
+                "w": 4
+              },
+              "detail": "ARI grade 8, within this persona's maximum of 11.",
+              "max_points": 15,
+              "points": 15,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 27,
+                "limit": 60
+              },
+              "detail": "27 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": false,
+                "matched": []
+              },
+              "detail": "No banned term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E1.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [],
+                "required": []
+              },
+              "detail": "No disclaimer required.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E1.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": [
+                  "forecast"
+                ]
+              },
+              "detail": "Uses this persona's words: 'forecast'.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 2
+              },
+              "detail": "Covers 0 of 2 objections; 15 x 0 // 2.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E1.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "fixture",
+                "rating": 1
+              },
+              "detail": "Judge rating 1 of 5 (fixture): Speaks to one café's weekend, not a plan across sites.",
+              "max_points": 25,
+              "points": 5,
+              "sources": [
+                "fixtures/judge/responses.yaml#ops-manager/E1",
+                "fixtures/rubric.yaml#weights.judge_per_point"
+              ]
+            }
+          ],
+          "total": 65,
+          "variant": "E1"
+        },
+        {
+          "blocked": false,
+          "judge_origin": "template",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 20,
+                "grade": 0,
+                "n": -45,
+                "s": 1,
+                "w": 5
+              },
+              "detail": "ARI grade 0, within this persona's maximum of 11.",
+              "max_points": 15,
+              "points": 15,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 24,
+                "limit": 60
+              },
+              "detail": "24 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": false,
+                "matched": []
+              },
+              "detail": "No banned term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E2.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [
+                  "trial"
+                ],
+                "required": [
+                  "trial"
+                ]
+              },
+              "detail": "Required disclaimer(s) 'trial' missing.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E2.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": []
+              },
+              "detail": "Uses none of this persona's words.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 2
+              },
+              "detail": "Covers 0 of 2 objections; 15 x 0 // 2.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E2.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "template",
+                "rating": 3
+              },
+              "detail": "Judge rating 3 of 5 (template): No recorded judge response for persona ops-manager and variant E2; neutral rating 3 of 5 applied.",
+              "max_points": 25,
+              "points": 15,
+              "sources": [
+                "fixtures/rubric.yaml#weights.judge_per_point",
+                "template:neutral"
+              ]
+            }
+          ],
+          "total": 65,
+          "variant": "E2"
+        },
+        {
+          "blocked": false,
+          "judge_origin": "template",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 17,
+                "grade": 0,
+                "n": -330,
+                "s": 2,
+                "w": 4
+              },
+              "detail": "ARI grade 0, within this persona's maximum of 11.",
+              "max_points": 15,
+              "points": 15,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 22,
+                "limit": 60
+              },
+              "detail": "22 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": false,
+                "matched": []
+              },
+              "detail": "No banned term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E3.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [],
+                "required": []
+              },
+              "detail": "No disclaimer required.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E3.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": []
+              },
+              "detail": "Uses none of this persona's words.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 2
+              },
+              "detail": "Covers 0 of 2 objections; 15 x 0 // 2.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E3.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "template",
+                "rating": 3
+              },
+              "detail": "Judge rating 3 of 5 (template): No recorded judge response for persona ops-manager and variant E3; neutral rating 3 of 5 applied.",
+              "max_points": 25,
+              "points": 15,
+              "sources": [
+                "fixtures/rubric.yaml#weights.judge_per_point",
+                "template:neutral"
+              ]
+            }
+          ],
+          "total": 70,
+          "variant": "E3"
+        },
+        {
+          "blocked": true,
+          "judge_origin": "template",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 25,
+                "grade": 0,
+                "n": -776,
+                "s": 1,
+                "w": 7
+              },
+              "detail": "ARI grade 0, within this persona's maximum of 11.",
+              "max_points": 15,
+              "points": 15,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 31,
+                "limit": 60
+              },
+              "detail": "31 characters; the email limit is 60.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#limits.email",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": true,
+                "matched": [
+                  "risk-free"
+                ]
+              },
+              "detail": "Banned term(s) 'risk-free'; the variant is blocked.",
+              "max_points": 10,
+              "points": 0,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/spring-email.yaml#variants.E4.substantiation",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [],
+                "required": []
+              },
+              "detail": "No disclaimer required.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E4.disclaimer",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": []
+              },
+              "detail": "Uses none of this persona's words.",
+              "max_points": 5,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [],
+                "total": 2
+              },
+              "detail": "Covers 0 of 2 objections; 15 x 0 // 2.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/spring-email.yaml#variants.E4.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "template",
+                "rating": 3
+              },
+              "detail": "Judge rating 3 of 5 (template): No recorded judge response for persona ops-manager and variant E4; neutral rating 3 of 5 applied.",
+              "max_points": 25,
+              "points": 15,
+              "sources": [
+                "fixtures/rubric.yaml#weights.judge_per_point",
+                "template:neutral"
+              ]
+            }
+          ],
+          "total": 60,
+          "variant": "E4"
+        },
+        {
+          "blocked": false,
+          "judge_origin": "fixture",
+          "reasons": [
+            {
+              "check": "reading",
+              "data": {
+                "c": 70,
+                "grade": 15,
+                "n": 15447,
+                "s": 1,
+                "w": 11
+              },
+              "detail": "ARI grade 15, 4 over this persona's maximum of 11; 5 points off per grade over.",
+              "max_points": 15,
+              "points": 0,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#reading_level_max",
+                "fixtures/rubric.yaml#weights.reading",
+                "fixtures/rubric.yaml#weights.reading_step",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "length",
+              "data": {
+                "length": 80,
+                "limit": 70
+              },
+              "detail": "80 characters; the landing limit is 70, so it is over.",
+              "max_points": 10,
+              "points": 0,
+              "sources": [
+                "fixtures/rubric.yaml#limits.landing",
+                "fixtures/rubric.yaml#weights.length",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "banned",
+              "data": {
+                "blocks": false,
+                "matched": []
+              },
+              "detail": "No banned term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#banned_terms",
+                "fixtures/rubric.yaml#weights.banned",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "claims",
+              "data": {
+                "blocks": false,
+                "substantiated": [],
+                "unsubstantiated": []
+              },
+              "detail": "No claim term.",
+              "max_points": 10,
+              "points": 10,
+              "sources": [
+                "fixtures/rubric.yaml#claim_terms",
+                "fixtures/rubric.yaml#weights.claims",
+                "fixtures/variants/landing.yaml#variants.L1.substantiation",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "disclaimer",
+              "data": {
+                "missing": [],
+                "required": []
+              },
+              "detail": "No disclaimer required.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/rubric.yaml#disclaimers",
+                "fixtures/rubric.yaml#weights.disclaimer",
+                "fixtures/variants/landing.yaml#variants.L1.disclaimer",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "jargon_clear",
+              "data": {
+                "unfamiliar": []
+              },
+              "detail": "No jargon outside this persona's vocabulary.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#vocabulary",
+                "fixtures/rubric.yaml#jargon",
+                "fixtures/rubric.yaml#weights.jargon_clear",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "vocabulary",
+              "data": {
+                "hits": [
+                  "multi-site"
+                ]
+              },
+              "detail": "Uses this persona's words: 'multi-site'.",
+              "max_points": 5,
+              "points": 5,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#vocabulary",
+                "fixtures/rubric.yaml#weights.vocabulary",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "objections",
+              "data": {
+                "covered": [
+                  "integration"
+                ],
+                "total": 2
+              },
+              "detail": "Covers 1 of 2 objections: 'integration'; 15 x 1 // 2.",
+              "max_points": 15,
+              "points": 7,
+              "sources": [
+                "fixtures/personas/ops-manager.yaml#objections",
+                "fixtures/rubric.yaml#weights.objections",
+                "fixtures/variants/landing.yaml#variants.L1.text"
+              ]
+            },
+            {
+              "check": "judge",
+              "data": {
+                "origin": "fixture",
+                "rating": 5
+              },
+              "detail": "Judge rating 5 of 5 (fixture): Leads with multi-site and integration, the two things this persona asks about first.",
+              "max_points": 25,
+              "points": 25,
+              "sources": [
+                "fixtures/judge/responses.yaml#ops-manager/L1",
+                "fixtures/rubric.yaml#weights.judge_per_point"
+              ]
+            }
+          ],
+          "total": 67,
+          "variant": "L1"
+        }
+      ],
+      "ranking": [
+        {
+          "blocked": false,
+          "rank": 1,
+          "tied": false,
+          "total": 70,
+          "variant": "E3"
+        },
+        {
+          "blocked": false,
+          "rank": 2,
+          "tied": false,
+          "total": 67,
+          "variant": "L1"
+        },
+        {
+          "blocked": false,
+          "rank": 3,
+          "tied": true,
+          "total": 65,
+          "variant": "E1"
+        },
+        {
+          "blocked": false,
+          "rank": 3,
+          "tied": true,
+          "total": 65,
+          "variant": "E2"
+        },
+        {
+          "blocked": true,
+          "rank": 5,
+          "tied": false,
+          "total": 60,
+          "variant": "E4"
+        }
+      ],
+      "role": "Sets stock levels and rollouts across six bakery sites",
+      "source": "fixtures/personas/ops-manager.yaml"
+    }
+  ],
+  "statement": "Synthetic personas are not real customers. Results are not a substitute for testing with real people. Synthetic data only. No model call. Not deployed.",
+  "tie_note": "Tied variants share a rank. Within a tie they are listed by variant id, which is not a preference.",
+  "tool": "persona-lab 0.1.0"
+}

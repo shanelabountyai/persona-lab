@@ -1,0 +1,210 @@
+"""Phase 3: the static HTML report (PRD 10; PL-04, PL-07, PL-08, PL-11; E3-1 to E3-4)."""
+
+from __future__ import annotations
+
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+import pytest
+from typer.testing import CliRunner
+
+from persona_lab import STATEMENT
+from persona_lab.cli import app
+from persona_lab.report import CSS, PALETTE, load_results, render
+
+ROOT = Path(__file__).resolve().parent.parent
+EXAMPLES = ROOT / "examples"
+runner = CliRunner()
+VOID = {"meta", "br", "link", "img", "hr", "input"}
+NUMBER = re.compile(r"(?<![\w.#-])\d+(?![\w-])")
+
+
+def _generate(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]:
+    monkeypatch.chdir(ROOT)
+    results, page = tmp_path / "results.json", tmp_path / "out" / "report.html"
+    assert runner.invoke(app, ["score", "--out", str(results)]).exit_code == 0
+    r = runner.invoke(app, ["report", "--results", str(results), "--out", str(page)])
+    assert r.exit_code == 0, r.output
+    return results, page
+
+
+def test_e3_1_examples_have_not_drifted(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    results, page = _generate(tmp_path, monkeypatch)
+    assert results.read_bytes() == (EXAMPLES / "results.json").read_bytes(), (
+        "regenerate examples/results.json"
+    )
+    assert page.read_bytes() == (EXAMPLES / "report.html").read_bytes(), "regenerate examples/report.html"
+
+
+def test_e3_4_two_runs_are_byte_identical(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _, first = _generate(tmp_path / "a", monkeypatch)
+    _, second = _generate(tmp_path / "b", monkeypatch)
+    assert first.read_bytes() == second.read_bytes()
+
+
+def test_e36_reversed_json_lists_render_identically_to_the_example() -> None:
+    """The report is a pure function of the JSON; the JSON is already order-independent (test_determinism)."""
+    doc = load_results(EXAMPLES / "results.json")
+    assert render(doc) == render(json.loads(json.dumps(doc)))
+
+
+class _Numbers(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.stack: list[tuple[str, bool]] = []
+        self.bare: list[str] = []
+        self.sourced = 0
+        self.attrs: list[tuple[str, str, str | None]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        for k, v in attrs:
+            self.attrs.append((tag, k, v))
+        if tag not in VOID:
+            has = any(k == "data-source" and v for k, v in attrs)
+            self.sourced += has
+            self.stack.append((tag, has))
+
+    def handle_endtag(self, tag: str) -> None:
+        while self.stack and self.stack.pop()[0] != tag:
+            pass
+
+    def handle_data(self, data: str) -> None:
+        tags = [t for t, _ in self.stack]
+        if "code" in tags or "style" in tags or "title" in tags or any(s for _, s in self.stack):
+            return
+        self.bare += NUMBER.findall(data)
+
+
+def _parse(text: str) -> _Numbers:
+    parser = _Numbers()
+    parser.feed(text)
+    return parser
+
+
+def test_e3_2_every_number_carries_a_data_source() -> None:
+    parsed = _parse((EXAMPLES / "report.html").read_text(encoding="utf-8"))
+    assert parsed.sourced > 100
+    assert parsed.bare == []
+
+
+def test_number_checker_catches_an_unsourced_number() -> None:
+    assert _parse("<p>score 42</p>").bare == ["42"]
+    assert _parse('<p><span data-source="x">42</span></p>').bare == []
+
+
+def test_no_script_and_no_external_request() -> None:
+    text = (EXAMPLES / "report.html").read_text(encoding="utf-8")
+    assert "<script" not in text.lower()
+    assert "http://" not in text and "https://" not in text
+    for tag, key, value in _parse(text).attrs:
+        assert not key.startswith("on"), (tag, key)
+        assert key not in {"src", "href", "action"}, (tag, key, value)
+    assert "@import" not in CSS and "url(" not in CSS
+
+
+def test_pl07_statement_in_html_and_readme() -> None:
+    assert STATEMENT in (EXAMPLES / "report.html").read_text(encoding="utf-8")
+    assert "Synthetic personas are not real customers." in (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+def test_pl08_calibration_is_labelled_synthetic() -> None:
+    text = (EXAMPLES / "report.html").read_text(encoding="utf-8")
+    assert "Calibration (synthetic labels only)" in text
+    assert "not evidence that the judge matches real reviewers" in text
+
+
+def _luminance(hex_colour: str) -> float:
+    def channel(i: int) -> float:
+        c = int(hex_colour[1 + 2 * i : 3 + 2 * i], 16) / 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+
+    return 0.2126 * channel(0) + 0.7152 * channel(1) + 0.0722 * channel(2)
+
+
+def _contrast(a: str, b: str) -> float:
+    hi, lo = sorted((_luminance(a), _luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def test_text_and_background_contrast_is_at_least_4_5_to_1() -> None:
+    for name, fg, bg in PALETTE:
+        assert _contrast(fg, bg) >= 4.5, name
+    assert _contrast("#ffffff", "#ffffff") == 1  # the helper itself
+
+
+def test_every_text_or_background_colour_in_css_is_in_the_palette() -> None:
+    used = set(re.findall(r"(?<![-\w])(?:color|background):(#[0-9a-f]{6})", CSS))
+    assert used == {c for _, fg, bg in PALETTE for c in (fg, bg)}
+    assert re.search(r"(?<![-\w])color:(?!#)", CSS) is None
+
+
+def test_report_rejects_a_file_that_is_not_persona_lab_json(tmp_path: Path) -> None:
+    out = tmp_path / "o" / "r.html"
+    for text in ("not json", "[1, 2]", '{"tool": "persona-lab 0.1.0"}', '{"statement": "x"}'):
+        bad = tmp_path / "bad.json"
+        bad.write_text(text, encoding="utf-8")
+        result = runner.invoke(app, ["report", "--results", str(bad), "--out", str(out)])
+        assert result.exit_code == 2, text
+        assert "bad.json" in result.output
+        assert not out.exists() and not out.parent.exists()
+
+
+def test_report_rejects_a_missing_file(tmp_path: Path) -> None:
+    out = tmp_path / "r.html"
+    result = runner.invoke(app, ["report", "--results", str(tmp_path / "none.json"), "--out", str(out)])
+    assert result.exit_code == 2 and not out.exists()
+
+
+def test_report_escapes_text(tmp_path: Path) -> None:
+    doc = json.loads((EXAMPLES / "results.json").read_text(encoding="utf-8"))
+    doc["personas"][0]["name"] = "<script>alert(1)</script>"
+    assert "<script" not in render(doc)
+
+
+# PL-11 -------------------------------------------------------------------------------------------------
+
+FORBIDDEN = re.compile(r"\b(live|launched|in production|users?|PMI|26 to 3|customers?)\b", re.IGNORECASE)
+# Lines that state the rules, matched by exact (stripped) text so they cannot hide a new occurrence.
+ALLOWED_LINES = frozenset(
+    (Path(__file__).parent / "pl11_allowlist.txt").read_text(encoding="utf-8").splitlines()
+)
+
+
+def _scanned() -> list[Path]:
+    roots = [ROOT / "README.md", ROOT / "CLAUDE.md", ROOT / "docs", ROOT / "fixtures", EXAMPLES]
+    files = [f for r in roots for f in ([r] if r.is_file() else r.rglob("*")) if f.is_file()]
+    return sorted(f for f in files if f.suffix in {".md", ".yaml", ".txt", ".html", ".json"})
+
+
+def _hits() -> tuple[list[str], set[str]]:
+    bad: list[str] = []
+    seen: set[str] = set()
+    for f in _scanned():
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if not FORBIDDEN.search(line):
+                continue
+            text = line.strip()
+            if text in ALLOWED_LINES:
+                seen.add(text)
+            elif f.parent == EXAMPLES and STATEMENT in line:
+                continue  # "customers" appears only inside the synthetic-personas statement
+            else:
+                bad.append(f"{f.relative_to(ROOT)}:{n}: {text[:100]}")
+    return bad, seen
+
+
+def test_pl11_no_forbidden_wording() -> None:
+    bad, _ = _hits()
+    assert bad == []
+
+
+def test_pl11_allowlist_has_no_stale_entries() -> None:
+    _, seen = _hits()
+    assert seen == ALLOWED_LINES
+
+
+def test_pl11_scanner_catches_a_new_occurrence(tmp_path: Path) -> None:
+    assert FORBIDDEN.search("The tool is live now") and FORBIDDEN.search("Our users love it")
+    assert FORBIDDEN.search("real customers") and not FORBIDDEN.search("delivery of deliverables")

@@ -1,44 +1,37 @@
 # NEXT: persona-lab
 
-## ▶ 2026-12-08: Phase 2 built on `phase-2`, draft pull request → `phase-1` (local session)
+## ▶ 2026-12-09: Phase 3 built on `phase-3`, draft pull request → `phase-2` (local session)
 
 Nothing is deployed. All data is synthetic. Synthetic personas are not real customers.
 
 **Built:**
 
-- `judge.py`: `FakeJudge` renders `fixtures/judge/prompt.txt` with the persona's canonical YAML and the
-  variant, hashes it with SHA-256, and replays a recorded reply only when the hash matches. Otherwise it gives
-  the neutral rating 3, labelled template, saying "no recorded response" or "stale". It makes no call.
-- `scoring.py`: on-channel pairs only, nine reasons in PRD order, total = sum of points, blocked, competition
-  ranking with tied markers.
-- `calibration.py`: template pairs excluded and counted; `k of n` and `floor(100*k/n)`; `n = 0` gives "no
-  comparable pairs" and no percentage. Labelled synthetic labels only everywhere.
-- `canonical.py`: sorted-key JSON with input file hashes, the statement and no timestamp.
-- `persona-lab score --out results.json` and `persona-lab calibrate`.
-- Fixtures: judge prompt and five recorded replies, six synthetic labels (they reproduce E-34), golden
-  cases E-24 to E-36, six new invalid files. `scripts/prompt_hashes.py` writes nothing; it prints hashes.
-- Decisions D-013 (input hashes are raw bytes; how PL-03 is tested), D-014 (prompt rendering), D-015
-  (unknown persona or variant in responses or labels is an input error). Taken without Shane at the
-  keyboard; review them.
-- `docs/persona-lab/PHASE-3-PLAN.md`.
+- `html.py` (`num`, `code`, `table`, escaping) and `report.py` (reads the results JSON only; six sections of
+  PRD 10). `persona-lab report --results FILE --out FILE`; a file that is not persona-lab JSON exits 2 and
+  writes nothing.
+- `examples/results.json` and `examples/report.html`, generated from the shipped fixtures; a test regenerates
+  both and fails on any difference.
+- `tests/test_report.py`: drift check, byte-identical reruns, a parser that finds a `data-source` on every
+  number, no script and no external request, WCAG contrast of every colour pair, escaping, and PL-11 (wording
+  scan with an exact-line allowlist in `tests/pl11_allowlist.txt`, stale entries fail).
+- D-016 (reason detail spans carry the reason's sources), D-017 (PL-11 allowlist and scan scope). Taken without
+  Shane at the keyboard; review them.
+- `docs/persona-lab/PHASE-4-PLAN.md`. README status line updated.
 
-**Gate, local:** `uv sync --locked` (exit 0), `ruff check` ("All checks passed!"), `ruff format --check`
-("30 files already formatted"), `mypy` ("Success: no issues found in 20 source files"), `pytest`
-("95 passed").
+**Gate, local:** `uv sync --locked` (exit 0), `ruff check` (clean), `ruff format --check` (35 files already
+formatted), `mypy` (no issues, 23 source files), `pytest` (111 passed).
+**CI:** green on [#4](https://github.com/shanelabountyai/persona-lab/pull/4) (push and pull request runs).
+**Mutation checks:** changing the example page failed the drift test; removing `data-source` from `num`
+failed the every-number test. Both restored.
 
-- **No PRD expected value was edited.** All 36 golden cases passed on the first run.
-- **Mutation checks:** making E-32 rank E3 third failed `test_golden_case[E-32]`; appending a line to
-  `prompt.txt` turned the recorded replies stale and failed E-24, E-28, E-32 and E-34. Both files were then
-  restored.
-
-**CI:** green on [#3](https://github.com/shanelabountyai/persona-lab/pull/3) (push and pull request runs, both pass).
-
-**Open:** PRD section 11 says Phase 2 covers "E-24 to E-35", but section 12
-and the Phase 2 plan include E-36. Left as is; E-36 is covered.
+**Not verified:** the page was not opened in a browser. Contrast is computed with WCAG float arithmetic inside
+the test (not in any result). Scrolling and narrow-screen layout are unchecked.
 
 **You:**
 
-- You: review the three draft pull requests (#1, #2, Phase 2), and D-013 to D-015.
-- You: say go for Phase 3 when ready (`PHASE-3-PLAN.md`).
+- You: review the four draft pull requests (#1 to #4) and D-016, D-017.
+- You: open `examples/report.html` in a browser and look at it.
+- You: say go for Phase 4 when ready (`PHASE-4-PLAN.md`).
 
-**Next:** Phase 3 on branch `phase-3` from `phase-2`: the static HTML report.
+**Next:** Phase 4 on branch `phase-4` from `phase-3`: demo script, exec brief, LinkedIn drafts, cost review,
+release notes.
