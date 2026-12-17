@@ -20,25 +20,48 @@ from persona_lab.errors import InputError
 from persona_lab.html import code, esc, num, table
 
 # (name, foreground, background): every text and background pair used in CSS. A test checks contrast >= 4.5.
+# Palette, type and layout follow the Phase 5 design brief and the "persona-lab Screens" mockups (D-032).
 PALETTE = (
-    ("body", "#1a1a1a", "#ffffff"),
+    ("body", "#1c2430", "#ffffff"),
     ("banner", "#ffffff", "#7a1f1f"),
-    ("head", "#1a1a1a", "#e8e8e8"),
-    ("blocked", "#7a1f1f", "#ffffff"),
-    ("muted", "#4a4a4a", "#ffffff"),
+    ("head", "#1c2430", "#eef1f4"),
+    ("code", "#1c2430", "#f6f7f9"),
+    ("muted", "#4b5563", "#ffffff"),
+    ("muted head", "#4b5563", "#eef1f4"),
+    ("blocked", "#8a1c1c", "#fdecec"),
+    ("tied", "#1f3a5f", "#e7eef7"),
 )
 _P = {name: (fg, bg) for name, fg, bg in PALETTE}
+_LINE = "#767676"  # borders only, never text; 3:1 against every background it sits on (D-033)
 CSS = (
-    f"body{{font:16px/1.5 system-ui,sans-serif;max-width:68rem;margin:0 auto;padding:1rem;"
+    f'body{{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;'
     f"color:{_P['body'][0]};background:{_P['body'][1]}}}"
-    f".banner{{color:{_P['banner'][0]};background:{_P['banner'][1]};padding:.75rem 1rem;font-weight:600}}"
-    "table{border-collapse:collapse;width:100%;margin:1rem 0}"
-    "caption{text-align:left;font-weight:600;padding:.25rem 0}"
-    f"th{{color:{_P['head'][0]};background:{_P['head'][1]}}}"
-    "th,td{border:1px solid #767676;padding:.25rem .5rem;text-align:left;vertical-align:top}"
-    f".blocked{{color:{_P['blocked'][0]};background:{_P['blocked'][1]};font-weight:600}}"
-    f".muted{{color:{_P['muted'][0]};background:{_P['muted'][1]}}}"
-    "code{font:13px ui-monospace,monospace;word-break:break-all}"
+    ".wrap{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}"
+    "main{padding-top:2rem;padding-bottom:4rem}"
+    f".banner{{color:{_P['banner'][0]};background:{_P['banner'][1]};padding:.75rem 0;font-weight:600}}"
+    "h1,h2,h3,h4{line-height:1.25;margin:2rem 0 .75rem}"
+    "h1{font-size:28px;margin-top:0}h2{font-size:22px;margin-top:2.5rem}h3{font-size:18px;margin-top:0}"
+    "h4{font-size:16px;margin-top:1.5rem}"
+    f".persona{{border:1px solid {_LINE};border-radius:6px;padding:1.5rem;margin:1rem 0}}"
+    f".scroll{{overflow-x:auto;border:1px solid {_LINE};border-radius:4px;margin:.5rem 0 1rem}}"
+    "table{border-collapse:collapse;width:100%;font-size:14px}"
+    "caption{text-align:left;font-weight:600;padding:6px 8px}"
+    f"th{{color:{_P['head'][0]};background:{_P['head'][1]};font-weight:600;vertical-align:bottom}}"
+    f"th,td{{padding:6px 8px;text-align:left;border-top:1px solid {_LINE}}}"
+    "td{vertical-align:top}"
+    ".persona table{min-width:40rem}th{white-space:nowrap}"
+    ".files{width:34%}.wide{width:38%}.narrow{max-width:40rem}"
+    ".n{text-align:right}.num{font-variant-numeric:tabular-nums}.key{font-weight:600}"
+    f".q{{color:{_P['muted'][0]}}}"
+    f"th.q{{color:{_P['muted head'][0]};background:{_P['muted head'][1]}}}"
+    f'code{{font:13px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:{_P["code"][0]};'
+    f"background:{_P['code'][1]};padding:1px 4px;border-radius:3px;word-break:break-all}}"
+    ".badge{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;"
+    "border:1px solid}"
+    f".blocked{{color:{_P['blocked'][0]};background:{_P['blocked'][1]}}}"
+    f".tied{{color:{_P['tied'][0]};background:{_P['tied'][1]}}}"
+    "@media (max-width:40rem){.persona{padding:1rem .75rem}}"
+    f"tr:has(.blocks) td{{color:{_P['blocked'][0]};background:{_P['blocked'][1]};font-weight:600}}"
 )
 
 REQUIRED = ("statement", "tool", "inputs", "judge", "tie_note", "personas", "calibration")
@@ -230,7 +253,8 @@ def _check_order(persona: dict[str, Any]) -> list[str]:
 
 
 def _detail(r: dict[str, Any]) -> str:
-    return f'<span class="detail" data-source="{esc("; ".join(r["sources"]))}">{esc(r["detail"])}</span>'
+    cls = "detail blocks" if r["data"].get("blocks") is True else "detail"
+    return f'<span class="{cls}" data-source="{esc("; ".join(r["sources"]))}">{esc(r["detail"])}</span>'
 
 
 def _persona_section(p: dict[str, Any]) -> str:
@@ -247,21 +271,25 @@ def _persona_section(p: dict[str, Any]) -> str:
             [
                 num(r["rank"], f"{base}.ranking.{r['variant']}.rank"),
                 code(r["variant"]),
-                "tied" if r["tied"] else "",
-                '<span class="blocked">blocked</span>' if r["blocked"] else "",
+                " ".join(
+                    f'<span class="badge {word}">{word}</span>'
+                    for word, on in (("tied", r["tied"]), ("blocked", r["blocked"]))
+                    if on
+                ),
                 num(r["total"], f"{src}.total"),
                 *(num(pts[c], f"{src}.reasons.{c}.points") if c in pts else "" for c in checks),
                 esc(pair["judge_origin"]),
             ]
         )
     out = [
-        f"<h3>{esc(p['name'])} ({code(pid)})</h3>",
-        f"<p>{esc(p['role'])}. Channels: {', '.join(code(c) for c in p['channels'])}. "
+        f"<h3>{esc(p['name'])} {code(pid)}</h3>",
+        f'<p class="q">{esc(p["role"])}. Channels: {", ".join(code(c) for c in p["channels"])}. '
         f"Source: {code(p['source'])}.</p>",
     ]
     if rows:
-        head = ["Rank", "Variant", "Tied", "Blocked", "Total", *checks, "Judge origin"]
-        out.append(table(head, rows, f"Ranking for {p['name']}"))
+        head = ["Rank", "Variant", "Status", "Total", *checks, "Judge origin"]
+        cols = ["n key", "", "", "n key", *("n q" for _ in checks), "q"]
+        out.append(table(head, rows, f"Ranking for {p['name']}", cols))
     else:
         out.append("<p>No variants on this persona's channels.</p>")
     if p["not_scored"]:
@@ -284,10 +312,13 @@ def _persona_section(p: dict[str, Any]) -> str:
         out.append(f"<h4>{code(pair['variant'])}: total {num(pair['total'], f'{src}.total')}</h4>")
         out.append(
             table(
-                ["Check", "Points", "Out of", "Detail", "Sources"], reasons, f"Reasons for {pair['variant']}"
+                ["Check", "Points", "Out of", "Detail", "Sources"],
+                reasons,
+                f"Reasons for {pair['variant']}",
+                ["", "n", "n", "wide", ""],
             )
         )
-    return "\n".join(out)
+    return '<section class="persona">\n' + "\n".join(out) + "\n</section>"
 
 
 def _calibration_section(c: dict[str, Any]) -> str:
@@ -305,17 +336,21 @@ def _calibration_section(c: dict[str, Any]) -> str:
     out = [f"<h2>Calibration ({esc(SYNTHETIC)})</h2>", f"<p><strong>{esc(CAVEAT)}</strong></p>",
            f"<p>Labeller: {esc(c['labeller'])}.</p>"]  # fmt: skip
     if rows:
-        out.append(
-            table(["Persona", "Variant", "Label", "Judge", "Origin"], rows, "Judge against synthetic labels")
+        cal = table(
+            ["Persona", "Variant", "Label", "Judge", "Origin"],
+            rows,
+            "Judge against synthetic labels",
+            ["", "", "n", "n", ""],
         )
+        out.append(f'<div class="narrow">{cal}</div>')
     for key, title in (("exact", "Exact agreement"), ("within_one", "Within one point")):
         a = c[key]
         if a["n"] == 0:
             out.append(f"<p>{esc(title)}: no comparable pairs.</p>")
         else:
             out.append(
-                f"<p>{esc(title)}: {num(a['k'], f'{base}.{key}.k')} of {num(a['n'], f'{base}.{key}.n')} "
-                f"({num(a['percent'], f'{base}.{key}.percent')}%).</p>"
+                f"<p>{esc(title)}: <b>{num(a['k'], f'{base}.{key}.k')} of {num(a['n'], f'{base}.{key}.n')} "
+                f"({num(a['percent'], f'{base}.{key}.percent')}%)</b>.</p>"
             )
     out.append(
         f"<p>Pairs left out because the judge reply was a template, not a recorded one: "
@@ -340,18 +375,20 @@ def render(doc: dict[str, Any]) -> str:
     inputs = [[code(path), code(digest)] for path, digest in doc["inputs"].items()]
     judge = doc["judge"]
     body = [
-        f'<div class="banner" role="note">{esc(STATEMENT)}</div>',
+        f'<div class="banner" role="note"><div class="wrap">{esc(STATEMENT)}</div></div>',
+        '<main class="wrap">',
         "<h1>persona-lab report</h1>",
         f"<p>{code(doc['tool'])}. Judge: {code(judge['model'])} ({esc(judge['source'])}), "
         f"file {code(judge['file'])}.</p>",
         "<h2>Inputs</h2>",
-        table(["File", "SHA-256 of its bytes"], inputs, "Input files and their hashes"),
+        table(["File", "SHA-256 of its bytes"], inputs, "Input files and their hashes", ["files"]),
         "<h2>Personas</h2>",
         f'<p class="muted">{esc(TIE_NOTE)}</p>',
         *(_persona_section(p) for p in doc["personas"]),
         _calibration_section(doc["calibration"]),
         "<h2>How to read this page, and what it does not show</h2>",
         *(f"<p>{esc(t)}</p>" for t in HOW_TO_READ),
+        "</main>",
     ]
     return (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'
