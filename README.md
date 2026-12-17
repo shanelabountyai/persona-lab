@@ -7,8 +7,9 @@ a static HTML report in which every number names its source.
 
 ## Scope and honesty
 
-> **Status: in build (Phase 3 of 4: checks, scoring, calibration and the HTML report exist).** The spec is [`docs/persona-lab/PRD.md`](docs/persona-lab/PRD.md);
-> the build plan is [`docs/persona-lab/IMPLEMENTATION_PLAN.md`](docs/persona-lab/IMPLEMENTATION_PLAN.md).
+> **Status: built (Phase 4 of 4). Demo script written; exec brief and LinkedIn drafts not yet published.** The spec is [`docs/persona-lab/PRD.md`](docs/persona-lab/PRD.md);
+> the build plan is [`docs/persona-lab/IMPLEMENTATION_PLAN.md`](docs/persona-lab/IMPLEMENTATION_PLAN.md);
+> the walk-through is [`docs/DEMO.md`](docs/DEMO.md).
 >
 > **Synthetic personas are not real customers.** Results describe invented messages scored against invented
 > personas under a fixed rubric. They are not a substitute for testing with real people.

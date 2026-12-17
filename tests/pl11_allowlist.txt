@@ -8,3 +8,5 @@ customers.**
 live, launched, in production, users, PMI and "26 to 3", and allows "customers" only in the
 or users. Never deploy it, host it or create an account for it.
 real customer.
+Synthetic personas are not real customers. Results are not a substitute for testing with real people. Synthetic data only. No model call. Not deployed.
+Synthetic personas are not real customers. Synthetic data only. No model call. Not deployed.
