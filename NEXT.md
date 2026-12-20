@@ -1,5 +1,38 @@
 # NEXT: persona-lab
 
+## ▶ 2026-12-20: closure item E4-3 prep on `closure-e4-3` (unattended cloud run)
+
+Nothing is deployed. All data is synthetic. E4-3 (review item 8) stays Shane's decision: this run only prepares
+the material. Review items 1 and 7 were not touched. Cut from `main` at a9614dd.
+
+**Built:**
+
+- `docs/persona-lab/LINKEDIN-DRAFTS.md`: 4 harvested angles, each with its command output and source passage.
+  Two are drafted: A, a blocked message ranked last although it scores 60 against 40 (`persona-lab score`); B,
+  the tool states that its personas are invented before anything else. The other two are unused: C duplicates
+  Ledger posts #135 and #140; D waits on D-030. Nothing was added to the Ledger, which was read only.
+- D-034 (for Shane): the drafts and how to act on them.
+- D-035 (for Shane): the real-name check. **"Fernhollow Systems": no real company or product found.
+  "Tillwise": a real Shopify app (Pokit Apps, till cash reconciliation, listing date 2026-09-16).**
+  Recommendation: keep Fernhollow Systems and rename Tillwise to "Ovenlark" (searched the same way, nothing
+  found). "Larderly" is the weaker second candidate. Nothing was renamed.
+
+**Gate, cloud session, on `main` before the change:** `uv sync --locked` 0; ruff check "All checks passed!";
+ruff format "40 files already formatted"; mypy "Success: no issues found in 24 source files"; pytest
+"154 passed". Branch head: see the PR. `persona-lab check`, `score` and `calibrate` ran as in DEMO.md, and the
+`score` output was byte-identical to `examples/results.json`.
+
+**Not verified:** any trademark register (a web search is not a trademark search); the Shopify listing was read
+from a stored copy dated 2026-11-26; CI on the new PR.
+
+**Open:**
+
+- You: decide E4-3. Say go on draft A and/or B for the Ledger, edit them, or drop the LinkedIn part with a D-row (D-034).
+- You: decide D-035: keep both names, rename Tillwise (recommended: Ovenlark), or rename both. A rename is a
+  separate run: it touches fixtures, judge-reply hashes (D-014), examples, docs and the published brief.
+- `docs/RELEASE_NOTES.md` still says the names were not checked. Update it when D-035 is decided.
+- You: review the draft PR "persona-lab closure E4-3: LinkedIn drafts and name check". Claude never merges (D-001).
+
 ## ▶ 2026-12-14: Phase 5 step 4 done on `phase-5` (brief refresh). Phase 5 complete.
 
 "persona-lab in Brief" republished at the same URL (https://claude.ai/artifact/VoF2TELLrQ45HLo4iRWgG1, version 3)
