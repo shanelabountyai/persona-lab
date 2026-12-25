@@ -1,6 +1,33 @@
 # NEXT: persona-lab
 
-## ▶ 2026-12-20: closure item E4-3 prep on `closure-e4-3` (unattended cloud run)
+## ▶ 2026-12-24: independent review of PR #11 on `closure-e4-3` (unattended cloud run)
+
+Nothing is deployed. All data is synthetic. A fresh reviewer read the diff, the PR body and CLAUDE.md.
+
+**Built:** 2 docs-only commits. `9af1cab` makes 8 wording fixes in `LINKEDIN-DRAFTS.md`: the byline drops a job
+title the repo does not show; the name note matches what the drafts say; draft B names the judge's template
+fallback and describes PL-11 as an allowlist test; draft A's question says "highest-scoring", not
+"strongest-performing"; Ledger post numbers and figures are marked as not checked here. D-036 is the second
+commit (below). No code, test, fixture or golden value changed.
+
+**Decided:** D-036 (fix wording only, leave D-034 and D-035 unedited). It records that D-035 is pending you
+(no option taken), that the D-035 search does not name the search tool or what the "stored copy" was, that it
+is not a trademark search or legal advice, and that the chosen name should be searched again, including in a
+trademark register, before the rename run.
+
+**Gate, cloud session, branch head after the fixes:** `uv sync --locked` 0; ruff check "All checks passed!";
+ruff format "41 files already formatted"; mypy "Success: no issues found in 24 source files"; pytest
+"154 passed". CI: see the PR comment.
+
+**Open:** the PR body puts one paragraph before its At a glance block, and its Fernhollow bullet leaves out
+the "Fernhill SCADA" near hit (not edited by this run). D-035 still carries the Tillwise price. Everything
+under 2026-12-20 below is still open.
+
+- You: read the Dec 24 review comment on PR #11, then decide D-035 (rename Tillwise or not) and E4-3 (D-034).
+  If the drafts are fine as material, mark the PR ready and merge it; D-001 keeps the merge loop and Claude
+  from merging it.
+
+## 2026-12-20: closure item E4-3 prep on `closure-e4-3` (unattended cloud run)
 
 Nothing is deployed. All data is synthetic. E4-3 (review item 8) stays Shane's decision: this run only prepares
 the material. Review items 1 and 7 were not touched. Cut from `main` at a9614dd.
